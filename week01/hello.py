@@ -13,16 +13,19 @@ Run with:
     python week01/hello.py
 """
 
+
 import sys
 
 
 def main() -> None:
     print("Python " + sys.version.split()[0])
 
-    # TODO: read a name with input()
-    # TODO: build a list of something — greetings, courses, languages, your choice
-    # TODO: loop over the list and print each item with an f-string that
-    #       includes the name you read
+    name = input("Enter your name: ")
+
+    topics = ["Python", "Git", "AI-Assisted Development"]
+
+    for topic in topics:
+        print(f"{name} is learning {topic}.")
 
 
 if __name__ == "__main__":
