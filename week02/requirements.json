@@ -1,0 +1,71 @@
+{
+  "_how_to_fill_this_in": [
+    "One object per requirement. Fill in every field; replace every '…'. Do not rename the fields.",
+    "id: REQ-001, REQ-002 … in order. Ids never change after this week — design, tests and traceability point at them. A requirement you drop keeps its id and gets 'dropped': true.",
+    "description: one sentence, one behaviour, something you could test. Not 'the app is user-friendly'; 'a student books a free slot of 30 to 120 minutes'.",
+    "functional: true if it says WHAT the system does (a user can…, the system sends…); false if it says HOW WELL (speed, security, privacy, capacity, phone screen, language).",
+    "priority: must (the product is pointless without it — ships in Week 11), should (important, cut only if time runs out), could (nice to have). Not everything is a must: that is the point of the field.",
+    "acceptance: the test that proves the requirement is met — what you do and what you must see. It is the test you will actually run in Week 9. Example: 'Enter the code from the e-mail within 10 minutes: logged in. A wrong code three times: locked for 15 minutes.'",
+    "At least 8: at least 5 functional and at least 3 non-functional. REQ-001 (login) and REQ-006 (phone screen) are the same for everyone: keep them, adjust the wording to your product if you need to.",
+    "You may delete this _how_to_fill_this_in block once you have read it; the checker ignores it."
+  ],
+  "project": "the title from PROPOSAL.md §1",
+  "requirements": [
+  {
+    "id": "REQ-001",
+    "description": "Sistem, kullanıcının e-posta adresine gönderilen tek kullanımlık kod ile giriş yapmasını sağlamalıdır.",
+    "functional": true,
+    "priority": "must",
+    "acceptance": "Geçerli bir e-posta adresine giriş kodu gönderilir. Doğru kod girildiğinde kullanıcı sisteme giriş yapar."
+  },
+  {
+    "id": "REQ-002",
+    "description": "Mobil uygulama, kullanıcının oyun modu ve süre seçerek yeni bir quest oturumu başlatmasını sağlamalıdır.",
+    "functional": true,
+    "priority": "must",
+    "acceptance": "Kullanıcı bir oyun modu ve süre seçip Başlat butonuna bastığında yeni bir quest oturumu açılır."
+  },
+  {
+    "id": "REQ-003",
+    "description": "Sistem, kullanıcının seçtiği oyun modu ve süreye göre yapay zekâ ile bir gerçek dünya görevi üretmelidir.",
+    "functional": true,
+    "priority": "must",
+    "acceptance": "Bir quest oturumu başlatıldığında kullanıcıya başlığı ve açıklaması bulunan en az bir AI tarafından oluşturulmuş görev gösterilir."
+  },
+  {
+    "id": "REQ-004",
+    "description": "Mobil uygulama, kullanıcının aktif görev için fotoğraf kanıtı göndermesini sağlamalıdır.",
+    "functional": true,
+    "priority": "should",
+    "acceptance": "Aktif bir görev sırasında kullanıcı fotoğraf seçip veya çekip gönderdiğinde fotoğraf sunucuya başarıyla yüklenir."
+  },
+  {
+    "id": "REQ-005",
+    "description": "Web istemcisi, tamamlanmış bir quest oturumunun özetini sunucudan alarak görüntülemelidir.",
+    "functional": true,
+    "priority": "must",
+    "acceptance": "Tamamlanmış bir quest için web sayfası açıldığında quest adı, tamamlanan görev ve oturum bilgileri görüntülenir."
+  },
+  {
+    "id": "REQ-006",
+    "description": "Mobil uygulamanın temel ekranları en az 360 x 800 piksel ekran boyutunda kullanılabilir olmalıdır.",
+    "functional": false,
+    "priority": "must",
+    "acceptance": "Uygulama 360 x 800 piksel ekran boyutunda açıldığında giriş, quest başlatma ve görev ekranlarında temel butonlar görünür ve yatay kaydırma gerekmez."
+  },
+  {
+    "id": "REQ-007",
+    "description": "E-posta ile gönderilen giriş kodunun geçerlilik süresi en fazla 10 dakika olmalıdır.",
+    "functional": false,
+    "priority": "should",
+    "acceptance": "Gönderilen giriş kodu 10 dakika dolmadan kullanıldığında kabul edilir; 10 dakika geçtikten sonra aynı kod ile giriş yapılamaz."
+  },
+  {
+    "id": "REQ-008",
+    "description": "Sistem, fotoğraf kanıtı yüklemelerinde dosya boyutunu en fazla 10 MB ile sınırlandırmalıdır.",
+    "functional": false,
+    "priority": "could",
+    "acceptance": "10 MB veya daha küçük bir fotoğraf yüklenebilir; 10 MB'dan büyük bir dosya seçildiğinde yükleme reddedilir ve kullanıcıya uyarı gösterilir."
+  }
+]
+}

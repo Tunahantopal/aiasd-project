@@ -1,0 +1,21 @@
+eligible
+It'll take us about five minutes to get there.
+instinct
+Iteration
+inspection
+raw
+visualization
+config
+processed
+
+
+
+IT Intern, Tuna Food GmbH — Germany
+esolved Level 1 IT issues, ensuring uninterrupted daily operations
+Managed Active Directory users and permissions, improving access control and security
+Maintained accurate IT inventory records, increasing asset tracking efficiency
+Supported system updates and security patches, enhancing system stability and network reliability
+Developed core gameplay systems using C# and Unity, improving scalability and maintainability
+Optimized mobile performance (memory, draw calls, profiling), increasing frame rate and application stability
+Designed responsive UI systems, ensuring consistent user experience across devices
+Identified and resolved gameplay issues through debugging and testing, improving overall product quality
