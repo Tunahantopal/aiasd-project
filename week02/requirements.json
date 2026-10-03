@@ -1,71 +1,61 @@
 {
-  "_how_to_fill_this_in": [
-    "One object per requirement. Fill in every field; replace every '…'. Do not rename the fields.",
-    "id: REQ-001, REQ-002 … in order. Ids never change after this week — design, tests and traceability point at them. A requirement you drop keeps its id and gets 'dropped': true.",
-    "description: one sentence, one behaviour, something you could test. Not 'the app is user-friendly'; 'a student books a free slot of 30 to 120 minutes'.",
-    "functional: true if it says WHAT the system does (a user can…, the system sends…); false if it says HOW WELL (speed, security, privacy, capacity, phone screen, language).",
-    "priority: must (the product is pointless without it — ships in Week 11), should (important, cut only if time runs out), could (nice to have). Not everything is a must: that is the point of the field.",
-    "acceptance: the test that proves the requirement is met — what you do and what you must see. It is the test you will actually run in Week 9. Example: 'Enter the code from the e-mail within 10 minutes: logged in. A wrong code three times: locked for 15 minutes.'",
-    "At least 8: at least 5 functional and at least 3 non-functional. REQ-001 (login) and REQ-006 (phone screen) are the same for everyone: keep them, adjust the wording to your product if you need to.",
-    "You may delete this _how_to_fill_this_in block once you have read it; the checker ignores it."
-  ],
-  "project": "the title from PROPOSAL.md §1",
+  "project": "SkillMirror — Yapay Zekâ Destekli Beceri Analiz Asistanı",
   "requirements": [
-  {
-  "id": "REQ-001",
-  "description": "Sistem, kullanıcının e-posta adresine gönderilen tek kullanımlık kod ile giriş yapmasını sağlamalıdır.",
-  "functional": true,
-  "priority": "must",
-  "acceptance": "Geçerli e-posta adresine gönderilen doğru kod girildiğinde kullanıcı sisteme giriş yapar."
-},
-  {
-  "id": "REQ-002",
-  "description": "Sistem, kullanıcının yeni bir beceri oturumu oluşturmasını ve bu oturuma ses veya video kaydı eklemesini sağlamalıdır.",
-  "functional": true,
-  "priority": "must",
-  "acceptance": "Kullanıcı beceri adı girip bir kayıt eklediğinde yeni beceri oturumu oluşturulur."
-},
-  {
-  "id": "REQ-003",
-  "description": "Sistem, yüklenen kayıttaki konuşmayı metne dönüştürmelidir.",
-  "functional": true,
-  "priority": "must",
-  "acceptance": "Konuşma içeren bir kayıt gönderildiğinde sistem kayıt için bir metin çıktısı oluşturur."
-},
-  {
-  "id": "REQ-004",
-  "description": "Sistem, oluşturulan metinden yapılan işlemin sıralı adımlarını çıkarmalıdır.",
-  "functional": true,
-  "priority": "must",
-  "acceptance": "Bir metin analiz edildiğinde sistem en az bir sıralı işlem adımı oluşturur."
-},
-  {
-  "id": "REQ-005",
-  "description": "Web istemcisi, kullanıcının kaydedilmiş beceri analizlerini görüntülemesini sağlamalıdır.",
-  "functional": true,
-  "priority": "should",
-  "acceptance": "Giriş yapan kullanıcı web istemcisinde daha önce kaydettiği en az bir beceri analizini açıp görüntüleyebilir."
-},
-  {
-  "id": "REQ-006",
-  "description": "The application shall be usable on a phone screen of at least 360 x 800 pixels.",
-  "functional": false,
-  "priority": "must",
-  "acceptance": "Uygulama 360 x 800 piksel telefon ekranında açıldığında temel ekranlar ve butonlar yatay kaydırma olmadan kullanılabilir."
-},
-  {
-  "id": "REQ-007",
-  "description": "E-posta ile gönderilen giriş kodunun geçerlilik süresi en fazla 10 dakika olmalıdır.",
-  "functional": false,
-  "priority": "should",
-  "acceptance": "Kod 10 dakika dolmadan kullanıldığında kabul edilir; 10 dakika sonrasında aynı kod ile giriş yapılamaz."
-},
-  {
-  "id": "REQ-008",
-  "description": "Bir beceri oturumuna yüklenen medya dosyasının boyutu en fazla 50 MB olmalıdır.",
-  "functional": false,
-  "priority": "could",
-  "acceptance": "50 MB veya daha küçük bir dosya kabul edilir; 50 MB'dan büyük dosya yüklenmeye çalışıldığında sistem yüklemeyi reddeder."
-}
-]
+    {
+      "id": "REQ-001",
+      "description": "Sistem, kullanıcının e-posta adresine gönderilen tek kullanımlık kod ile giriş yapmasını sağlamalıdır.",
+      "functional": true,
+      "priority": "must",
+      "acceptance": "Geçerli e-posta adresine gönderilen doğru kod girildiğinde kullanıcı sisteme giriş yapar; yanlış kod girildiğinde giriş reddedilir."
+    },
+    {
+      "id": "REQ-002",
+      "description": "Sistem, kullanıcının yeni bir beceri oturumu oluşturmasını ve bu oturuma ses veya video kaydı eklemesini sağlamalıdır.",
+      "functional": true,
+      "priority": "must",
+      "acceptance": "Kullanıcı beceri adı girip bir kayıt eklediğinde yeni beceri oturumu oluşturulur."
+    },
+    {
+      "id": "REQ-003",
+      "description": "Sistem, yüklenen kayıttaki konuşmayı metne dönüştürmelidir.",
+      "functional": true,
+      "priority": "must",
+      "acceptance": "Konuşma içeren bir kayıt gönderildiğinde sistem kayıt için bir metin çıktısı oluşturur."
+    },
+    {
+      "id": "REQ-004",
+      "description": "Sistem, oluşturulan metinden yapılan işlemin sıralı adımlarını çıkarmalı ve tekrar kullanılabilir bir checklist oluşturmalıdır.",
+      "functional": true,
+      "priority": "must",
+      "acceptance": "Bir metin analiz edildiğinde sistem en az bir numaralı işlem adımı ve bu adımla eşleşen bir checklist maddesi oluşturur; kullanıcı maddeyi tamamlandı olarak işaretleyebilir."
+    },
+    {
+      "id": "REQ-005",
+      "description": "Web istemcisi, kullanıcının kaydedilmiş beceri analizlerini görüntülemesini sağlamalıdır.",
+      "functional": true,
+      "priority": "should",
+      "acceptance": "Giriş yapan kullanıcı web istemcisinde daha önce kaydettiği en az bir beceri analizini açıp görüntüleyebilir."
+    },
+    {
+      "id": "REQ-006",
+      "description": "The mobile app and web client shall be usable on phone screens 360 px and 390 px wide without horizontal scrolling.",
+      "functional": false,
+      "priority": "must",
+      "acceptance": "360 x 800 ve 390 x 844 piksel ekranlarda giriş, oturum oluşturma, analiz ve geçmiş ekranları yatay kaydırma olmadan kullanılabilir; tüm temel butonlar erişilebilirdir."
+    },
+    {
+      "id": "REQ-007",
+      "description": "E-posta ile gönderilen giriş kodunun geçerlilik süresi en fazla 10 dakika olmalıdır.",
+      "functional": false,
+      "priority": "should",
+      "acceptance": "Kod 10 dakika dolmadan kullanıldığında kabul edilir; 10 dakika sonrasında aynı kod ile giriş yapılamaz."
+    },
+    {
+      "id": "REQ-008",
+      "description": "Bir beceri oturumuna yüklenen medya dosyasının boyutu en fazla 50 MB olmalıdır.",
+      "functional": false,
+      "priority": "could",
+      "acceptance": "50 MB veya daha küçük bir dosya kabul edilir; 50 MB'dan büyük dosya yüklenmeye çalışıldığında sistem yüklemeyi reddeder."
+    }
+  ]
 }

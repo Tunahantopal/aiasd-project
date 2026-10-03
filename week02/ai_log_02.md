@@ -6,58 +6,29 @@
 >
 > Delete these quoted instructions before you commit.
 
-<!--
-THIS WEEK'S TASK
-1. Take your PROPOSAL.md §1–§4 as they stand.
-2. Give two different assistants (Claude, ChatGPT, Gemini, Copilot … any two) the SAME
-   prompt, for example:
-     "Here is the problem and solution of my app: <paste §3 and §4>. Write eight
-      software requirements for it — five functional, three non-functional — each with
-      a priority (must/should/could) and an acceptance criterion."
-3. Compare the two answers with each other and with your own §4.
-4. Find ONE requirement that is wrong for YOUR product and write it up below.
-
-WHAT "WRONG" LOOKS LIKE — typical errors worth reporting:
-- a feature you never mentioned and do not want ("users can pay by credit card");
-- a requirement that contradicts your §4 "does NOT do" sentence;
-- data you do not have ("integrates with the university student system");
-- a non-functional requirement with no number ("the system shall be fast and secure");
-- everything marked "must";
-- an acceptance criterion nobody could test ("users are satisfied").
-
-WEAK:   "ChatGPT was helpful and gave me good requirements. Some were not relevant."
-STRONG: "Both assistants added 'the student can pay a deposit to hold a room'. StudyRoom
-         takes no payments — §4 says so. Gemini also marked all eight requirements 'must'.
-         I removed the deposit, kept Claude's check-in timeout as REQ-004 with my own
-         acceptance test, and re-prioritised: three musts, three shoulds, two coulds."
--->
+Week 2 — AI log
 
 **What I used AI for**
 
-<!-- Which two assistants, and the prompt you gave both. -->
+I used ChatGPT to help structure the requirements review for SkillMirror. The task is to give ChatGPT and a second assistant the same Problem and Solution sections from my proposal and request eight software requirements: five functional and three non-functional, each with a priority and a testable acceptance criterion. The second assistant's exchange is still pending, so the comparison is not yet complete. AI suggestions are input to my review; I decide which requirements belong in the product.
 
 **What it got right**
 
-<!-- Which of its requirements you kept, and why they were right for your product. -->
+The ChatGPT discussion correctly focused the review on SkillMirror's core workflow: turning an audio/video recording into a transcript, extracting ordered steps, and presenting those steps as a reusable checklist. These are suitable areas for requirements because they support the product's purpose. I will retain requirements that match this workflow and have acceptance criteria I can actually test; the final selection depends on reviewing the real generated answers.
 
 **What it got wrong, or what I had to correct**
 
-<!-- The one wrong requirement: what it said, and why it is wrong for YOUR product —
-point at the section of your proposal it contradicts. -->
+The earlier ChatGPT draft described two assistants' results before their actual answers were available. I corrected that wording rather than reporting an experiment I had not completed. It also offered automatic professional skill or technique scoring as a possible example of an unsuitable requirement. That is a scope concern to check, not an error I can yet attribute to the second assistant. SkillMirror's first-version scope is structured steps and checklists, rather than real-time motion analysis or professional competency scoring. If a real answer proposes such scoring, I will reject it and explain the conflict with my Solution section (§4). I remain responsible for the scope and the final requirements.
 
 **Evidence — the actual exchange**
 
-```
-<!-- Paste the prompt you sent and the answer you got back. Trim it to the ten or
-     fifteen lines that show the error. Keep the wording exactly as it was. -->
-```
+Assistant: Claude
 
+a
 **How I noticed**
 
-<!-- Compared with §4? Compared the two assistants? Tried to write an acceptance test
-and could not? Say which. -->
+I checked the earlier draft against the conversation available to me and noticed that the claimed two-assistant comparison had no actual responses to support it. For the requirements review, I will compare each real suggestion with Proposal §4 and try to write a concrete acceptance test. A suggestion that adds technique scoring, requires unavailable data, or cannot be tested needs correction or rejection. Agreement between assistants alone will not determine my decision.
 
 **What I learned this week**
 
-<!-- One or two sentences: what you will do differently next time you ask an AI for
-requirements or a design. -->
+AI can help organize requirements, but I must check both the product scope and the evidence behind any claim about its output. Next time, I will save the exact prompt and responses first, then choose priorities and acceptance criteria myself before writing the comparison.

@@ -81,65 +81,36 @@ Bir kişi yeni bir beceri öğrenirken yaptığı işlemleri video veya ses kayd
 SkillMirror, kullanıcının yaptığı işi kısa video veya ses kaydıyla alır, konuşmayı metne çevirir ve yapay zekâ kullanarak işlemi sıralı adımlara ve checklist'e dönüştürür. Sonuçlar kullanıcının hesabına kaydedilir ve mobil uygulama ile web istemcisinden görüntülenebilir. İlk sürüm gerçek zamanlı hareket analizi, otomatik uzmanlık puanı veya profesyonel yeterlilik sertifikası üretmez.
 
 ### 5. How it works (about 600 characters + one diagram)
-<!--
-WHY: the reader wants to know that you have thought about how the parts fit — before you
-spend ten weeks building them. It is also the first sketch of the design you write next week.
-WHAT: the approach in plain words, one or two sentences for each of these:
-  - the MOBILE app: who uses it and for what;
-  - the WEB client: who uses it and for what — often a different user (an admin, a teacher,
-    a shop owner), sometimes the same user on a laptop;
-  - the SERVER: what it keeps and what it decides (rules, timers, permissions);
-  - the DATA: which database, hosted where;
-  - LOGIN: every project logs in with an e-mail code or OTP — say who sends the code;
-  - AI: where it is used inside the product, if at all (the course chatbot comes later
-    and does not count here).
-The words mobile, web and server must all appear; the checker looks for them.
-CHECK YOURSELF: for each feature in §4, can you say which part does it? Does any client
-store data that only the server should hold?
-WEAK:   "The app uses a backend and a database and the frontend shows the data. AI is used
-         to make it smart."
-STRONG: "Students use the mobile app to see and book rooms and to check in. The librarian
-         uses the web client to see today's bookings and to block a room. The server holds
-         rooms, bookings and users in PostgreSQL, releases unclaimed bookings every minute,
-         and sends the login code through an e-mail service. Both clients talk only to the
-         server's REST API; neither keeps data of its own. No AI inside the product."
-
-Then a SYSTEM CONTEXT DIAGRAM directly under this comment. It shows your whole system as
-ONE box (mobile + web + server inside it) and, around it, everything outside that it talks
-to: each kind of user, the e-mail/OTP service, any third-party API (maps, payments, an AI
-model), the app store. Label the arrows with what flows: "books a room", "login code". It
-answers one question: what is inside my system and what is not? The block below is an
-example: replace every line of it and delete the EXAMPLE line, or the checker treats it as
-missing.
--->
 
 ```mermaid
-%% EXAMPLE — replace this whole block with your own diagram
 flowchart LR
-  S[Student] -->|books, checks in| SYS
-  L[Librarian] -->|sees bookings, blocks rooms| SYS
-  subgraph SYS[StudyRoom]
-    M[Mobile app] --> API[Server + database]
+  U[User] -->|records, uploads, views results| SYS
+
+  subgraph SYS[SkillMirror]
+    M[Mobile app] --> API[FastAPI server]
     W[Web client] --> API
   end
-  API -->|login code| E[E-mail service]
-  M -.->|installed from| A[App store]
+
+  M -->|e-mail OTP login| AUTH[Supabase Auth]
+  W -->|e-mail OTP login| AUTH
+  AUTH -->|login code| U
+
+  API -->|users, sessions, media| DB[Supabase PostgreSQL + Storage]
+
+  API -->|audio/video| STT[Speech-to-text service]
+  STT -->|transcript| API
+
+  API -->|transcript| LLM[LLM service]
+  LLM -->|steps and checklist| API
+
+  M -.->|installed from| STORE[Google Play]
 ```
 
+Mobil uygulama (mobile app), kullanıcının e-posta OTP ile giriş yapmasını, beceri oturumu oluşturmasını ve ses/video yüklemesini sağlar. Web istemcisi geçmiş oturumları, transcriptleri ve checklistleri gösterir. FastAPI server oturum, medya ve AI akışını yönetir. Veriler Supabase PostgreSQL ve Storage'da tutulur. Supabase Auth OTP gönderir. Server, speech-to-text servisine ve LLM'e istek göndererek kaydı metne ve sıralı adımlara dönüştürür.
+
 ### 6. Technologies (about 300 characters)
-<!--
-WHY: a stack you have not checked is the most common reason a project stalls in Week 6.
-WHAT: one line per layer, naming the actual tool: mobile, web, server, database, hosting,
-login e-mail, store, AI. Only things you will install and use this term. Before you write a
-line, check that it runs on YOUR laptop and phone — AI_PLATFORMS_AND_STORES tells you what
-each combination allows; native or hybrid is your choice.
-CHECK YOURSELF: have you installed or at least run a "hello world" in each one? Is the
-hosting free, or do you know the price? Does the store you have in mind accept this stack?
-WEAK:   "React, Python, AI, cloud, database."
-STRONG: "Mobile: Flutter (Android first). Web: Flutter web. Server: FastAPI (Python 3.12).
-         Database: PostgreSQL on Render (free tier). Login e-mail: Resend. Store: Google
-         Play. AI: none in the product; the course chatbot runs on Ollama."
--->
+
+Mobile: Flutter (Android first). Web: Next.js. Server: FastAPI (Python 3.12). Database/Auth/Storage: Supabase (PostgreSQL, e-mail OTP, Storage). Hosting: Render + Vercel. Store: Google Play. AI: speech-to-text service + hosted LLM API for transcript-to-steps.
 
 ### 7. Success criteria (about 400 characters)
 <!--
@@ -158,7 +129,10 @@ STRONG: "1. A new student installs the app from the store and books a room in un
             booking is lost or doubled.
          4. An unclaimed booking is released within one minute of the fifteen-minute limit."
 -->
-
+1. A new user can log in with e-mail OTP and create a first skill session on mobile within 3 minutes.
+2. An audio recording up to 2 minutes produces a transcript and checklist within 30 seconds after upload.
+3. An analysis saved on mobile appears in the user's web history within 5 seconds.
+4. Five beta users each create at least two sessions, and all 10 saved sessions can be opened again.
 ---
 
 ## Part B — Why it is worth building (Week 3)
