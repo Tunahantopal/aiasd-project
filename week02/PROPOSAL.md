@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| **Student** | *student number · first name · last name* |
-| **Section** | *en / tr* |
-| **Project** | *the title from §1* |
+| **Student** | 220504029 · Hilmi Tunahan · TOPAL |
+| **Section** | en |
+| **Project** | SkillMirror |
 
 <!--
 WHAT A PROPOSAL IS FOR
@@ -59,27 +59,26 @@ RULES
 
 -->
 
-QUEST — Yapay Zekâ Destekli Gerçek Dünya Maceraları
+SkillMirror — Yapay Zekâ Destekli Beceri Analiz Asistanı
 
 ### 2. One-paragraph summary (about 400 characters)
 <!--
 
 -->
 
-QUEST, boş zamanı gerçek dünyada oynanan kısa maceralara dönüştüren yapay zekâ destekli bir oyundur. Kullanıcı mobil uygulamada süre, bütçe, zorluk ve ruh hali seçer; sistem buna göre görev üretir. Oyuncu görevi tamamlayıp kamerayla kanıt gönderir, sistem doğrular, XP verir ve sıradaki görevi oluşturur. Web istemcisi oturuma katılma ve görev özetlerini görüntüleme için kullanılır.
+SkillMirror, kullanıcıların yaptıkları bir işi kısa video veya ses kaydıyla kaydedip süreci düzenli adımlara dönüştürmelerini sağlayan yapay zekâ destekli bir uygulamadır. Sistem konuşmayı metne çevirir, işlem adımlarını çıkarır ve tekrar kullanılabilecek bir checklist oluşturur. Kullanıcı analizlerini mobil uygulama ve web istemcisi üzerinden görüntüleyebilir.
 
 ### 3. Problem (about 600 characters)
 <!--
 
 -->
 
-Bir grup arkadaş plansız buluştuğunda ne yapacağına karar vermek için uzun süre harcayabiliyor. Mevcut etkinlik ve görev uygulamaları çoğunlukla sabit öneriler sunuyor; grubun zamanı, bütçesi, ruh hali ve bulunduğu çevreye göre anlık görev üretmiyor. Bu yüzden spontane buluşmalarda zaman kaybediliyor.
-
+Bir kişi yeni bir beceri öğrenirken yaptığı işlemleri video veya ses kaydıyla saklayabilir; ancak daha sonra uzun kayıtları yeniden incelemek zaman alır ve önemli adımlar kolayca unutulabilir. Mevcut kayıtlar yapılan işi düzenli, tekrar kullanılabilir adımlara dönüştürmediği için kullanıcı aynı süreci tekrar ederken nerede kaldığını veya hangi adımları uyguladığını kolayca göremez.
 ### 4. Solution (about 600 characters)
 <!--
 
 -->
-QUEST, kullanıcıların süre, bütçe, zorluk ve ruh hali gibi seçimlerine göre yapay zekâ ile gerçek dünya görevleri üreten bir mobil oyundur. Oyuncular görevleri dışarıda tamamlar, kamerayla kanıt gönderir ve sistem kanıtı doğruladıktan sonra XP verip yeni görevi açar. AI Quest Master ipucu ve açıklama sağlar. Web istemcisi oturuma katılma ve görev özetlerini görüntüleme için kullanılır. İlk sürümde AR, sürekli konum takibi, açık görev pazarı ve gelişmiş sosyal ağ özellikleri yoktur.
+SkillMirror, kullanıcının yaptığı işi kısa video veya ses kaydıyla alır, konuşmayı metne çevirir ve yapay zekâ kullanarak işlemi sıralı adımlara ve checklist'e dönüştürür. Sonuçlar kullanıcının hesabına kaydedilir ve mobil uygulama ile web istemcisinden görüntülenebilir. İlk sürüm gerçek zamanlı hareket analizi, otomatik uzmanlık puanı veya profesyonel yeterlilik sertifikası üretmez.
 
 ### 5. How it works (about 600 characters + one diagram)
 <!--

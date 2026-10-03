@@ -12,60 +12,60 @@
   "project": "the title from PROPOSAL.md §1",
   "requirements": [
   {
-    "id": "REQ-001",
-    "description": "Sistem, kullanıcının e-posta adresine gönderilen tek kullanımlık kod ile giriş yapmasını sağlamalıdır.",
-    "functional": true,
-    "priority": "must",
-    "acceptance": "Geçerli bir e-posta adresine giriş kodu gönderilir. Doğru kod girildiğinde kullanıcı sisteme giriş yapar."
-  },
+  "id": "REQ-001",
+  "description": "Sistem, kullanıcının e-posta adresine gönderilen tek kullanımlık kod ile giriş yapmasını sağlamalıdır.",
+  "functional": true,
+  "priority": "must",
+  "acceptance": "Geçerli e-posta adresine gönderilen doğru kod girildiğinde kullanıcı sisteme giriş yapar."
+},
   {
-    "id": "REQ-002",
-    "description": "Mobil uygulama, kullanıcının oyun modu ve süre seçerek yeni bir quest oturumu başlatmasını sağlamalıdır.",
-    "functional": true,
-    "priority": "must",
-    "acceptance": "Kullanıcı bir oyun modu ve süre seçip Başlat butonuna bastığında yeni bir quest oturumu açılır."
-  },
+  "id": "REQ-002",
+  "description": "Sistem, kullanıcının yeni bir beceri oturumu oluşturmasını ve bu oturuma ses veya video kaydı eklemesini sağlamalıdır.",
+  "functional": true,
+  "priority": "must",
+  "acceptance": "Kullanıcı beceri adı girip bir kayıt eklediğinde yeni beceri oturumu oluşturulur."
+},
   {
-    "id": "REQ-003",
-    "description": "Sistem, kullanıcının seçtiği oyun modu ve süreye göre yapay zekâ ile bir gerçek dünya görevi üretmelidir.",
-    "functional": true,
-    "priority": "must",
-    "acceptance": "Bir quest oturumu başlatıldığında kullanıcıya başlığı ve açıklaması bulunan en az bir AI tarafından oluşturulmuş görev gösterilir."
-  },
+  "id": "REQ-003",
+  "description": "Sistem, yüklenen kayıttaki konuşmayı metne dönüştürmelidir.",
+  "functional": true,
+  "priority": "must",
+  "acceptance": "Konuşma içeren bir kayıt gönderildiğinde sistem kayıt için bir metin çıktısı oluşturur."
+},
   {
-    "id": "REQ-004",
-    "description": "Mobil uygulama, kullanıcının aktif görev için fotoğraf kanıtı göndermesini sağlamalıdır.",
-    "functional": true,
-    "priority": "should",
-    "acceptance": "Aktif bir görev sırasında kullanıcı fotoğraf seçip veya çekip gönderdiğinde fotoğraf sunucuya başarıyla yüklenir."
-  },
+  "id": "REQ-004",
+  "description": "Sistem, oluşturulan metinden yapılan işlemin sıralı adımlarını çıkarmalıdır.",
+  "functional": true,
+  "priority": "must",
+  "acceptance": "Bir metin analiz edildiğinde sistem en az bir sıralı işlem adımı oluşturur."
+},
   {
-    "id": "REQ-005",
-    "description": "Web istemcisi, tamamlanmış bir quest oturumunun özetini sunucudan alarak görüntülemelidir.",
-    "functional": true,
-    "priority": "must",
-    "acceptance": "Tamamlanmış bir quest için web sayfası açıldığında quest adı, tamamlanan görev ve oturum bilgileri görüntülenir."
-  },
+  "id": "REQ-005",
+  "description": "Web istemcisi, kullanıcının kaydedilmiş beceri analizlerini görüntülemesini sağlamalıdır.",
+  "functional": true,
+  "priority": "should",
+  "acceptance": "Giriş yapan kullanıcı web istemcisinde daha önce kaydettiği en az bir beceri analizini açıp görüntüleyebilir."
+},
   {
-    "id": "REQ-006",
-    "description": "Mobil uygulamanın temel ekranları en az 360 x 800 piksel ekran boyutunda kullanılabilir olmalıdır.",
-    "functional": false,
-    "priority": "must",
-    "acceptance": "Uygulama 360 x 800 piksel ekran boyutunda açıldığında giriş, quest başlatma ve görev ekranlarında temel butonlar görünür ve yatay kaydırma gerekmez."
-  },
+  "id": "REQ-006",
+  "description": "The application shall be usable on a phone screen of at least 360 x 800 pixels.",
+  "functional": false,
+  "priority": "must",
+  "acceptance": "Uygulama 360 x 800 piksel telefon ekranında açıldığında temel ekranlar ve butonlar yatay kaydırma olmadan kullanılabilir."
+},
   {
-    "id": "REQ-007",
-    "description": "E-posta ile gönderilen giriş kodunun geçerlilik süresi en fazla 10 dakika olmalıdır.",
-    "functional": false,
-    "priority": "should",
-    "acceptance": "Gönderilen giriş kodu 10 dakika dolmadan kullanıldığında kabul edilir; 10 dakika geçtikten sonra aynı kod ile giriş yapılamaz."
-  },
+  "id": "REQ-007",
+  "description": "E-posta ile gönderilen giriş kodunun geçerlilik süresi en fazla 10 dakika olmalıdır.",
+  "functional": false,
+  "priority": "should",
+  "acceptance": "Kod 10 dakika dolmadan kullanıldığında kabul edilir; 10 dakika sonrasında aynı kod ile giriş yapılamaz."
+},
   {
-    "id": "REQ-008",
-    "description": "Sistem, fotoğraf kanıtı yüklemelerinde dosya boyutunu en fazla 10 MB ile sınırlandırmalıdır.",
-    "functional": false,
-    "priority": "could",
-    "acceptance": "10 MB veya daha küçük bir fotoğraf yüklenebilir; 10 MB'dan büyük bir dosya seçildiğinde yükleme reddedilir ve kullanıcıya uyarı gösterilir."
-  }
+  "id": "REQ-008",
+  "description": "Bir beceri oturumuna yüklenen medya dosyasının boyutu en fazla 50 MB olmalıdır.",
+  "functional": false,
+  "priority": "could",
+  "acceptance": "50 MB veya daha küçük bir dosya kabul edilir; 50 MB'dan büyük dosya yüklenmeye çalışıldığında sistem yüklemeyi reddeder."
+}
 ]
 }
