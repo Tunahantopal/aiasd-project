@@ -1,0 +1,15 @@
+{
+  "_how_to_fill_this_in": [
+    "The three classmates in your review group this week, in the role 'reviewer'. Not yourself; a different group from Week 2's stakeholders.",
+    "student_id: their 9-digit student number (ask them; do not guess).",
+    "what: the most useful sentence they wrote on your pitch — their answer to one of the three questions on slide 6. Quote it; it is the evidence the review happened.",
+    "accepted: true if you changed the proposal because of it (say what in the Change log of PROPOSAL.md), false if you did not — with a reason in 'why'. Rejecting with a reason is fine; 'they said, I changed' with nothing behind it is not.",
+    "You may delete this block once you have read it; the checker ignores it."
+  ],
+  "week": 3,
+  "contributors": [
+    { "student_id": "220504040", "role": "reviewer", "what": "Yes, I sometimes forget steps after someone explains something verbally.", "accepted": false, "why": "I did not make a change because this feedback confirmed that the problem and target use case are already clear in the proposal" },
+    { "student_id": "220504008", "role": "reviewer", "what": "Building both a complete mobile app and a full web client may be too much by Week 11", "accepted": true, "why": "I accepted this feedback because analysing both video content and speech would make the project too large for Week 11. The first version will use only the audio from uploaded videos to generate the transcript and checklist." },
+    { "student_id": "230508014", "role": "reviewer", "what": "If I upload a long video, can the app still create the checklist quickly?", "accepted": false, "why": "I accepted this feedback because long recordings can increase transcription time and API cost. I will limit the recording length in the first version and test the processing time before increasing the limit." }
+  ]
+}
