@@ -224,3 +224,6 @@ One dated line per change, newest first, from Week 3 on: what changed, in which 
 and why. The proposal is allowed to change — it is not allowed to change silently.
 Example:  2026-10-11 — §4: dropped offline mode; §12 risk 2 made it unrealistic before Week 11.
 -->
+
+2026-10-06 — §4/§5: To keep the Week 11 scope realistic, it was decided that only the audio content of video inputs will be processed. The first version will not analyze video frames or physical movements; it will convert speech into text and generate a checklist.
+
