@@ -189,7 +189,16 @@ STRONG: a table with rows Paper list / LibCal / WhatsApp / StudyRoom and columns
          "see from home", "reserve", "frees no-shows", "cost to the library" — then:
          "StudyRoom is the only option that frees unused rooms automatically, and it costs
          the library nothing to run."
--->
+--> 
+
+| Option | Speech capture | Automatic process checklist | Reusable result |
+|---|---|---|---|
+| Otter.ai | Yes | Partial | Yes |
+| Notion AI Meeting Notes | Yes | Partial | Yes |
+| Voice Recorder + Notes | Yes | No, manual | Manual |
+| SkillMirror | Yes | Yes | Yes |
+
+SkillMirror focuses specifically on turning spoken practical processes into ordered, reusable checklists. Instead of mainly producing meeting transcripts or notes, it is designed around remembering and repeating the steps of a task.
 
 ### 11. Commercial potential (about 400 characters)
 <!--
@@ -202,7 +211,10 @@ WEAK:   "We will make money from ads."
 STRONG: "Free for students. Offered to other university libraries at about 50 € a month
          per library, less than a paid booking system and with no set-up; hosting costs
          about 7 € a month. Honest limit: a library may prefer a product with support."
--->
+--> 
+
+SkillMirror can use a freemium model. Free users could receive a limited number of recording minutes each month, while a paid plan could offer longer recordings and higher usage limits. A student-focused paid tier could start around 99 TL per month. The main variable costs would come from speech-to-text and LLM API usage, so recording limits would help keep costs predictable.
+
 
 ### 12. Technical risks and how you will manage them (about 600 characters)
 <!--
