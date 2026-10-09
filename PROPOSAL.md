@@ -234,6 +234,13 @@ STRONG: "1. Store: Google Play, 25 $ once; new personal accounts need a closed t
             in the success criteria."
 -->
 
+
+1. Store release: SkillMirror will target Google Play. The developer fee is about $25 once, and new personal accounts require a closed test with 12 testers for 14 days. I will start the test track early instead of waiting until Week 10. Fallback: continue testing through the closed track until production access is approved.
+
+2. Long recordings may increase transcription time and API cost. The MVP will limit recording length and focus on short practical explanations. Fallback: reject recordings above the allowed limit with a clear message.
+
+3. Upload or speech-to-text API failures could stop checklist generation. Files will be validated before processing and errors will be shown clearly. Fallback: allow the user to retry the upload or transcription.
+
 ---
 
 ## Change log (about 300 characters)
