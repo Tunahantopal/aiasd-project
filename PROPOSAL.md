@@ -156,6 +156,8 @@ STRONG: "About 3,000 students use the Atlas library each term (front desk, Oct 2
          second- and third-year students, reachable through the class groups."
 -->
 
+The first test users are Efe Utku Dandin, Arda Uzan, Polat Alper Baş, Erdem Akın and Kiya Mohtari, five classmates I can reach directly in Week 9. The initial target is university students and young adults who learn practical processes from spoken explanations and later forget steps. Istanbul Atlas University reports 9,820 current students, giving the project a reachable local environment beyond the first five testers.
+
 ### 9. Competitors (about 500 characters)
 <!--
 WHY: every problem is already solved somehow — badly, by hand, or by someone else. Knowing
@@ -171,6 +173,10 @@ STRONG: "1. The paper list at the front desk — free, but only visible inside t
          3. A class WhatsApp group where students say which room they are in — free,
             informal, nobody can reserve anything."
 -->
+
+1. Otter.ai — transcribes recordings and provides AI meeting workflows. Its Basic plan is free; Pro is $16.99/month. It is strong for meetings, but not designed specifically to turn practical processes into reusable skill checklists.
+2. Notion AI Meeting Notes — transcribes meetings and creates summaries inside Notion; Business costs $20/user/month.
+3. Voice Recorder + Notes — free and familiar, but users must replay the recording and extract every step manually.
 
 ### 10. Comparison and your advantage (about 500 characters)
 <!--
@@ -224,6 +230,3 @@ One dated line per change, newest first, from Week 3 on: what changed, in which 
 and why. The proposal is allowed to change — it is not allowed to change silently.
 Example:  2026-10-11 — §4: dropped offline mode; §12 risk 2 made it unrealistic before Week 11.
 -->
-
-2026-10-06 — §4/§5: To keep the Week 11 scope realistic, it was decided that only the audio content of video inputs will be processed. The first version will not analyze video frames or physical movements; it will convert speech into text and generate a checklist.
-
