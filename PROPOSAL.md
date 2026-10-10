@@ -157,6 +157,7 @@ STRONG: "About 3,000 students use the Atlas library each term (front desk, Oct 2
 -->
 
 The first test users are Efe Utku Dandin, Arda Uzan, Polat Alper Baş, Erdem Akın and Kiya Mohtari, five classmates I can reach directly in Week 9. The initial target is university students and young adults who learn practical processes from spoken explanations and later forget steps. Istanbul Atlas University reports 9,820 current students, giving the project a reachable local environment beyond the first five testers.
+Current validation is limited to five reachable testers, so the first goal is not to claim broad demand but to validate the core problem. Before Week 9, I will ask at least 20 university students whether they forget steps from spoken explanations, whether they currently record/replay such processes, and whether they would use an automatic checklist.
 
 ### 9. Competitors (about 500 characters)
 <!--
@@ -249,3 +250,7 @@ One dated line per change, newest first, from Week 3 on: what changed, in which 
 and why. The proposal is allowed to change — it is not allowed to change silently.
 Example:  2026-10-11 — §4: dropped offline mode; §12 risk 2 made it unrealistic before Week 11.
 -->
+2026-10-07 — §4/§5: To keep the Week 11 scope realistic, only the audio content of video inputs will be processed. The first version will not analyze video frames or physical movements; it will convert speech into text and generate a checklist.
+
+2026-10-10 — §8: Market validation was strengthened after investor feedback. The current evidence was clarified as five reachable testers, and a 20-student validation step was added before the Week 9 beta.
+
