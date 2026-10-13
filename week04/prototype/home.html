@@ -1,20 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillMirror — Home</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<!-- serves: [the REQ ids that this screen serves] -->
-<main class="phone">
-  <h1>[Home screen]</h1>
-  <p>[What the user sees first after logging in. Replace this screen with your own, and link it to the screens of your main flow.]</p>
-  <nav class="tabs">
-    <a href="home.html">Home</a>
-    <a href="index.html">Log out</a>
-  </nav>
-</main>
+
+  <!-- serves: REQ-002, REQ-006 -->
+
+  <main class="phone">
+
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <span class="brand-name">SkillMirror</span>
+      </div>
+
+      <a class="profile-button" href="index.html" aria-label="Log out">
+        HT
+      </a>
+    </header>
+
+    <section class="home-intro">
+      <p class="eyebrow">YOUR SKILLS</p>
+      <h1>What do you want to remember?</h1>
+
+      <p class="subtitle">
+        Capture a spoken process and turn it into clear,
+        reusable steps.
+      </p>
+    </section>
+
+    <section class="new-skill-card">
+
+      <div class="new-skill-icon">
+        +
+      </div>
+
+      <div class="new-skill-content">
+        <h2>Create a new Skill</h2>
+        <p>
+          Start with a name, then record or upload the explanation.
+        </p>
+      </div>
+
+      <a class="button home-primary-action" href="new-skill.html">
+        Start a Skill
+        <span aria-hidden="true">→</span>
+      </a>
+
+    </section>
+
+    <section class="recent-section">
+
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">RECENT</p>
+          <h2>Recent Skills</h2>
+        </div>
+      </div>
+
+      <div class="skill-list">
+
+        <article class="skill-item">
+          <div class="skill-number">01</div>
+
+          <div class="skill-details">
+            <h3>Soya Soslu Tavuk</h3>
+            <p>5 steps · Yesterday</p>
+          </div>
+
+          <span class="skill-arrow">→</span>
+        </article>
+
+        <article class="skill-item">
+          <div class="skill-number">02</div>
+
+          <div class="skill-details">
+            <h3>3D Printer Cleaning</h3>
+            <p>6 steps · 3 days ago</p>
+          </div>
+
+          <span class="skill-arrow">→</span>
+        </article>
+
+        <article class="skill-item">
+          <div class="skill-number">03</div>
+
+          <div class="skill-details">
+            <h3>GitHub Project Setup</h3>
+            <p>8 steps · Last week</p>
+          </div>
+
+          <span class="skill-arrow">→</span>
+        </article>
+
+      </div>
+
+    </section>
+
+    <footer class="home-footer">
+      <span>3 saved skills</span>
+      <span>SkillMirror</span>
+    </footer>
+
+  </main>
+
 </body>
 </html>
