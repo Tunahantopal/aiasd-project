@@ -1,59 +1,78 @@
 {
-  "_how_to_fill_this_in": [
-    "One object per test case. A test case is one acceptance criterion from week02/requirements.json, turned into steps that anyone can follow and a result that anyone can check.",
-    "id: TC-NNN-NN. NNN is the number of the requirement it tests, and NN counts the test cases of that requirement: TC-004-01 and TC-004-02 both test REQ-004. As with the REQ ids, a test case id never changes its meaning. A test case you drop keeps its id and gets \"dropped\": true.",
-    "req: the REQ id it tests, exactly as in week02/requirements.json. One requirement per test case.",
-    "title: what is tested, in a few words, such as 'A wrong code is refused'.",
-    "precondition: what must be true before the first step, such as 'A code has been sent to deniz@example.com'. Write 'none' if nothing is needed.",
-    "steps: what the tester does, one action per line, with the real values to type: 'Enter deniz@example.com and tap Send code'. Someone who has never seen your project must be able to follow them.",
-    "expected: what the tester must see at the end, in one full sentence: a screen, a message, a number. Not 'it works', but 'The home screen opens and shows the three free rooms'.",
-    "Every must requirement has at least one test case. For at least three requirements, write a second test case for what happens when something goes wrong: a wrong code, an empty field, a slot that is already taken.",
-    "The three test cases below belong to the two requirements that everyone shares, REQ-001 and REQ-006. Keep them and adjust the wording to your screens. If your phone-screen requirement has another id, change the id and the req of TC-006-01 to match it (REQ-007 gives TC-007-01). Replace the fourth one with your own, and add as many as you need.",
-    "You may delete this block once you have read it; the checker ignores it."
-  ],
-  "project": "the title from PROPOSAL.md §1",
+  "project": "SkillMirror — Yapay Zekâ Destekli Beceri Analiz Asistanı",
   "test_cases": [
     {
       "id": "TC-001-01",
       "req": "REQ-001",
-      "title": "Log in with the code from the e-mail",
+      "title": "Log in with the correct e-mail code",
       "precondition": "none",
       "steps": [
-        "Open the app",
-        "Enter deniz@example.com and tap Send code",
-        "Enter the 4-digit code from the e-mail and tap Log in"
+        "Open index.html",
+        "Enter deniz@example.com in the e-mail field and tap Continue",
+        "Enter 1234 in the verification code field and tap Continue"
       ],
-      "expected": "The home screen opens. No screen asks for a password."
+      "expected": "The home screen opens and no password is requested."
     },
     {
       "id": "TC-001-02",
       "req": "REQ-001",
-      "title": "A wrong code is refused",
-      "precondition": "A code has been sent to deniz@example.com",
+      "title": "A wrong verification code is refused",
+      "precondition": "The verification code screen is open",
       "steps": [
-        "On the code screen, enter 0000 (a code that was not sent) and tap Log in"
+        "Enter 0000 in the verification code field",
+        "Tap Continue"
       ],
-      "expected": "The message 'Wrong code' appears; the user stays on the code screen and can try again."
+      "expected": "The message 'That code is not correct. Please try again.' appears and the user stays on the verification screen."
+    },
+    {
+      "id": "TC-002-01",
+      "req": "REQ-002",
+      "title": "Create a Skill from a recording",
+      "precondition": "The user is on the home screen",
+      "steps": [
+        "Tap Start Recording",
+        "On the capture screen, tap Start Recording",
+        "On the processing screen, tap View checklist",
+        "Enter Soya Soslu Tavuk as the Skill name",
+        "Tap Save Skill"
+      ],
+      "expected": "The saved screen opens and shows the Skill name 'Soya Soslu Tavuk' with a five-step checklist."
+    },
+    {
+      "id": "TC-003-01",
+      "req": "REQ-003",
+      "title": "Convert the recording speech into text",
+      "precondition": "The user is on the capture screen",
+      "steps": [
+        "Tap Start Recording",
+        "Wait for the processing screen to open",
+        "Look at the Transcript Preview section"
+      ],
+      "expected": "The processing screen shows a transcript preview containing the spoken process text, including the sentence about adding tomato paste."
+    },
+    {
+      "id": "TC-004-01",
+      "req": "REQ-004",
+      "title": "Generate and use an ordered checklist",
+      "precondition": "The processing screen is open",
+      "steps": [
+        "Tap View checklist",
+        "Confirm that five ordered steps are visible",
+        "Tap the checkbox next to 'Add the soy sauce'"
+      ],
+      "expected": "A five-step checklist is displayed in order and the selected 'Add the soy sauce' step is shown as completed."
     },
     {
       "id": "TC-006-01",
       "req": "REQ-006",
       "title": "Every screen fits a phone 390 px wide",
-      "precondition": "The browser's phone view is set to 390 px wide, or the app is open on a phone",
+      "precondition": "The browser phone view is set to 390 px wide",
       "steps": [
-        "Open every screen of the app, one after the other"
+        "Open index.html",
+        "Continue through code.html, home.html, upload.html, processing.html and checklist.html",
+        "Check each screen for horizontal overflow and unreachable controls"
       ],
-      "expected": "No screen has a horizontal scroll bar, no text is cut off, and every button can be reached."
-    },
-    {
-      "id": "TC-002-01",
-      "req": "REQ-002",
-      "title": "…",
-      "precondition": "…",
-      "steps": [
-        "…"
-      ],
-      "expected": "…"
+      "expected": "No screen has a horizontal scroll bar, no important text is cut off, and every required button can be reached."
     }
   ]
 }
