@@ -250,7 +250,8 @@ One dated line per change, newest first, from Week 3 on: what changed, in which 
 and why. The proposal is allowed to change — it is not allowed to change silently.
 Example:  2026-10-11 — §4: dropped offline mode; §12 risk 2 made it unrealistic before Week 11.
 -->
-2026-10-07 — §4/§5: To keep the Week 11 scope realistic, only the audio content of video inputs will be processed. The first version will not analyze video frames or physical movements; it will convert speech into text and generate a checklist.
+2026-10-17 — TC-002-02 / TC-006-02: Added negative and mobile-width test cases to cover saving a Skill without a name and usability at 360 px, strengthening the Week 4 prototype validation.
 
 2026-10-10 — §8: Market validation was strengthened after investor feedback. The current evidence was clarified as five reachable testers, and a 20-student validation step was added before the Week 9 beta.
 
+2026-10-07 — §4/§5: To keep the Week 11 scope realistic, only the audio content of video inputs will be processed. The first version will not analyze video frames or physical movements; it will convert speech into text and generate a checklist.

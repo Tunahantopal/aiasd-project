@@ -74,5 +74,29 @@
       ],
       "expected": "No screen has a horizontal scroll bar, no important text is cut off, and every required button can be reached."
     }
+    ,
+{
+  "id": "TC-002-02",
+  "req": "REQ-002",
+  "title": "A Skill cannot be saved without a name",
+  "precondition": "The generated checklist screen is open",
+  "steps": [
+    "Delete all text from the Skill name field",
+    "Tap Save Skill"
+  ],
+  "expected": "The Skill is not saved and the user stays on the checklist screen."
+},
+{
+  "id": "TC-006-02",
+  "req": "REQ-006",
+  "title": "The prototype remains usable at 360 px width",
+  "precondition": "The browser phone view is set to 360 px wide",
+  "steps": [
+    "Open index.html",
+    "Continue through code.html, home.html, upload.html, processing.html, checklist.html and saved.html",
+    "Check every screen for horizontal overflow, cut-off text and unreachable controls"
+  ],
+  "expected": "No screen has a horizontal scroll bar, important text is not cut off, and every required control can be reached."
+}
   ]
 }
