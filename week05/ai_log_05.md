@@ -49,32 +49,131 @@ Delete this comment when you are done.
 
 ## The assistant, and the code I asked it for
 
-[Which assistant; which route or which test; one sentence.]
+I used ChatGPT to help me write the TC-001-03 expired verification code test for the POST /auth/login route.
 
 ## What I expected, written before I ran it
 
-[With the test case id.]
+For TC-001-03, I expect the test to fail because the login feature is not implemented yet. The /auth/login endpoint currently returns 501, but the expired-code test expects 401. I want the test to fail for this reason, not because of a wrong path or a missing route.
 
 ## The command I ran, and what I saw
 
-[The command as you typed it, and in your words what the output showed.]
+ME:
+I need a third login test for REQ-001. I already have TC-001-01 for correct code and TC-001-02 for wrong code.
+
+AI:
+Add TC-001-03 for an expired verification code and create a test named test_TC_001_03_expired_code_is_refused(). The test should call POST /auth/login and expect status code 401.
 
 ## The line I changed or refused, and why
 
-[One line of the assistant's code, what it did, and what you did about it.]
+I kept the expected status code as 401 for TC-001-03. I did not change the test to expect 501 just to make it pass. The 501 response only shows that the login feature is not built yet. In Week 6, we should update the server so that an expired code returns 401.
 
 ## Evidence — the exchange and the terminal output
 
 ```text
 ME:
-[prompt]
+week04\test_cases.json:2:  "project": "SkillMirror — Yapay Zekâ Destekli Beceri Analiz Asistanı",
+week04\test_cases.json:3:  "test_cases": [
+week04\test_cases.json:4:    {
+week04\test_cases.json:5:      "id": "TC-001-01",
+week04\test_cases.json:6:      "req": "REQ-001",
+week04\test_cases.json:7:      "title": "Log in with the correct e-mail code",
+week04\test_cases.json:17:      "id": "TC-001-02",
+week04\test_cases.json:18:      "req": "REQ-001",
+week04\test_cases.json:19:      "title": "A wrong verification code is refused"
 
 AI:
-[answer]
+Tamam kanka, formatı gördük. TC-001-03'ü TC-001-02 ile TC-002-01 arasına ekle.
+
+{
+  "id": "TC-001-03",
+  "req": "REQ-001",
+  "title": "An expired verification code is refused",
+  "precondition": "The verification code screen is open and the code has expired",
+  "steps": [
+    "Enter the expired verification code",
+    "Tap Continue"
+  ],
+  "expected": "The user is not logged in and the expired code is rejected."
+}
+
+Then add this third test to server/tests/test_login.py:
+
+def test_TC_001_03_expired_code_is_refused():
+    response = client.post(
+        "/auth/login",
+        json={
+            "email": "deniz@example.com",
+            "code": "1234"
+        },
+    )
+
+    assert response.status_code == 401
+
 
 TERMINAL:
-[output]
-<!-- ME: your prompt. AI: the answer exactly as it came. TERMINAL: the command you typed and
-     its output, down to the last line, the one that counts the tests. Nothing removed,
-     nothing corrected. Several rounds: repeat ME: and AI:. -->
+python -m pytest
+
+=================================================================== test session starts ===================================================================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\tunah\aiasd-project
+plugins: anyio-4.15.1
+collected 4 items
+
+server\tests\test_health.py .                                                                                                                        [ 25%]
+server\tests\test_login.py FFF                                                                                                                       [100%]
+
+======================================================================== FAILURES =========================================================================
+___________________________________________________________ test_TC_001_01_correct_code_logs_in ___________________________________________________________
+
+    def test_TC_001_01_correct_code_logs_in():
+        response = client.post(
+            "/auth/login",
+            json={
+                "email": "user@example.com",
+                "code": "1234"
+            },
+        )
+
+>       assert response.status_code == 200
+E       assert 501 == 200
+E        +  where 501 = <Response [501 Not Implemented]>.status_code
+
+server\tests\test_login.py:18: AssertionError
+__________________________________________________________ test_TC_001_02_wrong_code_is_refused ___________________________________________________________
+
+    def test_TC_001_02_wrong_code_is_refused():
+        response = client.post(
+            "/auth/login",
+            json={
+                "email": "user@example.com",
+                "code": "0000"
+            },
+        )
+
+>       assert response.status_code == 401
+E       assert 501 == 401
+E        +  where 501 = <Response [501 Not Implemented]>.status_code
+
+server\tests\test_login.py:31: AssertionError
+_________________________________________________________ test_TC_001_03_expired_code_is_refused __________________________________________________________
+
+    def test_TC_001_03_expired_code_is_refused():
+        response = client.post(
+            "/auth/login",
+            json={
+                "email": "deniz@example.com",
+                "code": "1234"
+            },
+        )
+
+>       assert response.status_code == 401
+E       assert 501 == 401
+E        +  where 501 = <Response [501 Not Implemented]>.status_code
+
+server\tests\test_login.py:42: AssertionError
+================================================================= short test summary info =================================================================
+FAILED server/tests/test_login.py::test_TC_001_01_correct_code_logs_in - assert 501 == 200
+FAILED server/tests/test_login.py::test_TC_001_02_wrong_code_is_refused - assert 501 == 401
+FAILED server/tests/test_login.py::test_TC_001_03_expired_code_is_refused - assert 501 == 401
+=============================================================== 3 failed, 1 passed in 0.68s ===============================================================
 ```
