@@ -24,6 +24,17 @@
       ],
       "expected": "The message 'That code is not correct. Please try again.' appears and the user stays on the verification screen."
     },
+        {
+      "id": "TC-001-03",
+      "req": "REQ-001",
+      "title": "An expired verification code is refused",
+      "precondition": "The verification code screen is open and the code has expired",
+      "steps": [
+        "Enter the expired verification code",
+        "Tap Continue"
+      ],
+      "expected": "The user is not logged in and the expired code is rejected."
+    },
     {
       "id": "TC-002-01",
       "req": "REQ-002",

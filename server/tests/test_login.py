@@ -29,3 +29,14 @@ def test_TC_001_02_wrong_code_is_refused():
     )
 
     assert response.status_code == 401
+
+def test_TC_001_03_expired_code_is_refused():
+    response = client.post(
+        "/auth/login",
+        json={
+            "email": "deniz@example.com",
+            "code": "1234"
+        },
+    )
+
+    assert response.status_code == 401
