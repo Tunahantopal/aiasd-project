@@ -8,9 +8,7 @@ from server.main import app
 
 freezegun.configure(
     default_ignore_list=[
-        m
-        for m in freezegun.config.DEFAULT_IGNORE_LIST
-        if m not in ("threading", "queue")
+        m for m in freezegun.config.DEFAULT_IGNORE_LIST if m not in ("threading", "queue")
     ]
 )
 

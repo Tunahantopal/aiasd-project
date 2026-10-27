@@ -18,9 +18,7 @@ def test_TC_004_02_generate_ordered_checklist_from_transcript():
 
     response = client.post(
         "/checklists",
-        json={
-            "transcript": "Cut the chicken. Add soy sauce. Cook until done."
-        },
+        json={"transcript": "Cut the chicken. Add soy sauce. Cook until done."},
         headers=headers,
     )
 
@@ -45,9 +43,7 @@ def test_TC_004_attacker_cannot_change_another_users_checklist():
 
     create_response = client.post(
         "/checklists",
-        json={
-            "transcript": "Cut the chicken. Add soy sauce."
-        },
+        json={"transcript": "Cut the chicken. Add soy sauce."},
         headers=owner_headers,
     )
 
@@ -57,9 +53,7 @@ def test_TC_004_attacker_cannot_change_another_users_checklist():
 
     attack_response = client.patch(
         f"/checklists/{checklist_id}/items/1",
-        json={
-            "completed": True
-        },
+        json={"completed": True},
         headers=attacker_headers,
     )
 

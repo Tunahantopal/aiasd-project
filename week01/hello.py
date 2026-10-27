@@ -13,7 +13,6 @@ Run with:
     python week01/hello.py
 """
 
-
 import sys
 
 

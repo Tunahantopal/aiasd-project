@@ -21,11 +21,7 @@ class ChecklistItemUpdate(BaseModel):
 def extract_steps(transcript: str) -> list[str]:
     parts = re.split(r"[.!?\n]+", transcript)
 
-    return [
-        part.strip(" -\t")
-        for part in parts
-        if part.strip(" -\t")
-    ]
+    return [part.strip(" -\t") for part in parts if part.strip(" -\t")]
 
 
 @router.post("/checklists", status_code=201)
@@ -91,11 +87,7 @@ def update_checklist_item(
         )
 
     item = next(
-        (
-            item
-            for item in checklist["items"]
-            if item["number"] == item_number
-        ),
+        (item for item in checklist["items"] if item["number"] == item_number),
         None,
     )
 
