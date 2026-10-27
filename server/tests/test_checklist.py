@@ -37,3 +37,30 @@ def test_TC_004_02_generate_ordered_checklist_from_transcript():
     assert first_item["number"] == 1
     assert first_item["text"]
     assert first_item["completed"] is False
+
+
+def test_TC_004_attacker_cannot_change_another_users_checklist():
+    owner_headers = someone("owner")
+    attacker_headers = someone("attacker")
+
+    create_response = client.post(
+        "/checklists",
+        json={
+            "transcript": "Cut the chicken. Add soy sauce."
+        },
+        headers=owner_headers,
+    )
+
+    assert create_response.status_code == 201
+
+    checklist_id = create_response.json()["checklist_id"]
+
+    attack_response = client.patch(
+        f"/checklists/{checklist_id}/items/1",
+        json={
+            "completed": True
+        },
+        headers=attacker_headers,
+    )
+
+    assert attack_response.status_code == 403

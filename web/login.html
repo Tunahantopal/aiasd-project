@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillMirror &mdash; Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- serves: REQ-001, REQ-006 -->
+
+  <main class="phone">
+
+    <header class="screen-header">
+      <div class="mini-brand">
+        <div class="brand-mark small">S</div>
+        <span>SkillMirror</span>
+      </div>
+    </header>
+
+    <section class="checklist-heading">
+      <div>
+        <p class="eyebrow">WELCOME</p>
+        <h1>Sign in to<br>SkillMirror.</h1>
+      </div>
+    </section>
+
+    <p class="checklist-subtitle">
+      Enter your email address and use the one-time verification code.
+    </p>
+
+    <section class="save-skill-card">
+
+      <label for="email">
+        Email
+      </label>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="student@example.com"
+        autocomplete="email"
+      >
+
+      <button
+        class="button save-skill-button"
+        id="send-code-button"
+        type="button"
+      >
+        Send verification code
+        <span>&rarr;</span>
+      </button>
+
+      <div id="code-section" hidden>
+
+        <label for="code">
+          Verification code
+        </label>
+
+        <input
+          id="code"
+          type="text"
+          inputmode="numeric"
+          placeholder="Enter your code"
+          autocomplete="one-time-code"
+        >
+
+        <button
+          class="button save-skill-button"
+          id="login-button"
+          type="button"
+        >
+          Sign in
+          <span>&rarr;</span>
+        </button>
+
+      </div>
+
+      <p id="message"></p>
+
+    </section>
+
+    <footer class="screen-footer">
+      SkillMirror &middot; Your process, remembered.
+    </footer>
+
+  </main>
+
+  <script>
+    const emailInput = document.querySelector("#email");
+    const codeInput = document.querySelector("#code");
+    const message = document.querySelector("#message");
+    const codeSection = document.querySelector("#code-section");
+
+    async function sendCode() {
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        message.textContent = "Please enter your email.";
+        return;
+      }
+
+      message.textContent = "Sending verification code...";
+
+      const response = await fetch("/auth/code", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        message.textContent =
+          data.detail || "Could not send verification code.";
+        return;
+      }
+
+      codeSection.hidden = false;
+      codeInput.focus();
+
+      message.textContent =
+        "Verification code sent. Enter the code to continue.";
+    }
+
+    async function login() {
+      const email = emailInput.value.trim();
+      const code = codeInput.value.trim();
+
+      if (!email || !code) {
+        message.textContent =
+          "Email and verification code are required.";
+        return;
+      }
+
+      message.textContent = "Signing in...";
+
+      const response = await fetch("/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email,
+          code: code
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        message.textContent =
+          data.detail || "Login failed.";
+        return;
+      }
+
+      if (!data.token) {
+        message.textContent =
+          "Login response did not contain a token.";
+        return;
+      }
+
+      sessionStorage.setItem("token", data.token);
+
+      const meResponse = await fetch("/auth/me", {
+        headers: {
+          Authorization: `Bearer ${data.token}`
+        }
+      });
+
+      if (!meResponse.ok) {
+        sessionStorage.removeItem("token");
+        message.textContent =
+          "Token verification failed.";
+        return;
+      }
+
+      location.href = "checklist.html";
+    }
+
+    document
+      .querySelector("#send-code-button")
+      .addEventListener("click", sendCode);
+
+    document
+      .querySelector("#login-button")
+      .addEventListener("click", login);
+
+    codeInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        login();
+      }
+    });
+
+    if (sessionStorage.getItem("token")) {
+      location.href = "checklist.html";
+    }
+  </script>
+
+</body>
+</html>
