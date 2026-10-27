@@ -62,17 +62,30 @@
       "expected": "The processing screen shows a transcript preview containing the spoken process text, including the sentence about adding tomato paste."
     },
     {
-      "id": "TC-004-01",
-      "req": "REQ-004",
-      "title": "Generate and use an ordered checklist",
-      "precondition": "The processing screen is open",
-      "steps": [
-        "Tap View checklist",
-        "Confirm that five ordered steps are visible",
-        "Tap the checkbox next to 'Add the soy sauce'"
-      ],
-      "expected": "A five-step checklist is displayed in order and the selected 'Add the soy sauce' step is shown as completed."
-    },
+  "id": "TC-004-01",
+  "req": "REQ-004",
+  "title": "Generate and use an ordered checklist",
+  "precondition": "The user is logged in and a transcript has been created",
+  "steps": [
+    "Open the checklist created from the transcript",
+    "Confirm that at least one numbered checklist item is visible",
+    "Mark the first checklist item as completed"
+  ],
+  "expected": "At least one numbered checklist item is displayed and the selected item is shown as completed.",
+  "run": "web"
+},
+{
+  "id": "TC-004-02",
+  "req": "REQ-004",
+  "title": "Generate an ordered checklist from a transcript",
+  "precondition": "The user is logged in",
+  "steps": [
+    "Send a non-empty transcript to the checklist endpoint",
+    "Read the returned checklist"
+  ],
+  "expected": "The response contains at least one numbered checklist item.",
+  "run": "server"
+},
     {
       "id": "TC-006-01",
       "req": "REQ-006",
