@@ -15,10 +15,11 @@ build/
 venv/
 env/
 
-# Secrets — never commit these
+# Secrets - never commit these
 .env
 *.key
 *.pem
+login_code.txt
 
 # Streamlit
 .streamlit/secrets.toml
@@ -27,9 +28,7 @@ env/
 .ipynb_checkpoints/
 *.ipynb
 
-# The checker's local cache of the published week. Deliberately not tracked:
-# it is rewritten on every run, and a tracked copy would show up as a change
-# in every student's working tree and collide when the template updates.
+# Course checker cache
 CURRENT_WEEK_CACHE.txt
 
 # OS
@@ -47,6 +46,3 @@ Thumbs.db
 *.sqlite
 chroma_db/
 faiss_index/
-
-# Local login verification code
-login_code.txt

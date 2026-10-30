@@ -1,126 +1,129 @@
 {
-  "project": "SkillMirror — Yapay Zekâ Destekli Beceri Analiz Asistanı",
   "test_cases": [
     {
       "id": "TC-001-01",
       "req": "REQ-001",
-      "title": "Log in with the correct e-mail code",
-      "precondition": "none",
+      "title": "Login with correct verification code",
+      "precondition": "The user has requested a verification code for a valid email address",
       "steps": [
-        "Open index.html",
-        "Enter deniz@example.com in the e-mail field and tap Continue",
-        "Enter 1234 in the verification code field and tap Continue"
+        "Enter the same email address used to request the code",
+        "Enter the correct verification code",
+        "Submit the login form"
       ],
-      "expected": "The home screen opens and no password is requested."
+      "expected": "The user is authenticated and receives a valid login token.",
+      "run": "server"
     },
     {
       "id": "TC-001-02",
       "req": "REQ-001",
-      "title": "A wrong verification code is refused",
-      "precondition": "The verification code screen is open",
+      "title": "Reject incorrect verification code",
+      "precondition": "The user has requested a verification code",
       "steps": [
-        "Enter 0000 in the verification code field",
-        "Tap Continue"
+        "Enter the email address used to request the code",
+        "Enter an incorrect verification code",
+        "Submit the login form"
       ],
-      "expected": "The message 'That code is not correct. Please try again.' appears and the user stays on the verification screen."
+      "expected": "The server rejects the login attempt.",
+      "run": "server"
     },
-        {
+    {
       "id": "TC-001-03",
       "req": "REQ-001",
-      "title": "An expired verification code is refused",
-      "precondition": "The verification code screen is open and the code has expired",
+      "title": "Reject expired verification code",
+      "precondition": "The user has requested a verification code",
       "steps": [
-        "Enter the expired verification code",
-        "Tap Continue"
+        "Wait until the verification code has expired",
+        "Enter the expired code",
+        "Submit the login request"
       ],
-      "expected": "The user is not logged in and the expired code is rejected."
+      "expected": "The server rejects the expired verification code.",
+      "run": "server"
     },
     {
       "id": "TC-002-01",
       "req": "REQ-002",
-      "title": "Create a Skill from a recording",
-      "precondition": "The user is on the home screen",
+      "title": "Create Skill session with audio",
+      "precondition": "The user is logged in",
       "steps": [
-        "Tap Start Recording",
-        "On the capture screen, tap Start Recording",
-        "On the processing screen, tap View checklist",
-        "Enter Soya Soslu Tavuk as the Skill name",
-        "Tap Save Skill"
+        "Enter a Skill name",
+        "Attach a supported audio file",
+        "Create the Skill session"
       ],
-      "expected": "The saved screen opens and shows the Skill name 'Soya Soslu Tavuk' with a five-step checklist."
+      "expected": "A new session is created and the response contains a session id, Skill name and uploaded media information.",
+      "run": "server"
+    },
+    {
+      "id": "TC-002-02",
+      "req": "REQ-002",
+      "title": "Empty Skill name cannot save",
+      "precondition": "The user is logged in and has selected a supported media file",
+      "steps": [
+        "Leave the Skill name empty",
+        "Submit the create session request"
+      ],
+      "expected": "The session is not created and the server returns a validation error.",
+      "run": "server"
     },
     {
       "id": "TC-003-01",
       "req": "REQ-003",
-      "title": "Convert the recording speech into text",
-      "precondition": "The user is on the capture screen",
+      "title": "Create transcript from uploaded recording",
+      "precondition": "The user is logged in and owns a session with uploaded media",
       "steps": [
-        "Tap Start Recording",
-        "Wait for the processing screen to open",
-        "Look at the Transcript Preview section"
+        "Request transcription for the uploaded session",
+        "Read the returned transcript"
       ],
-      "expected": "The processing screen shows a transcript preview containing the spoken process text, including the sentence about adding tomato paste."
+      "expected": "The server returns a non-empty transcript for the session.",
+      "run": "server"
     },
     {
-  "id": "TC-004-01",
-  "req": "REQ-004",
-  "title": "Generate and use an ordered checklist",
-  "precondition": "The user is logged in and a transcript has been created",
-  "steps": [
-    "Open the checklist created from the transcript",
-    "Confirm that at least one numbered checklist item is visible",
-    "Mark the first checklist item as completed"
-  ],
-  "expected": "At least one numbered checklist item is displayed and the selected item is shown as completed.",
-  "run": "web"
-},
-{
-  "id": "TC-004-02",
-  "req": "REQ-004",
-  "title": "Generate an ordered checklist from a transcript",
-  "precondition": "The user is logged in",
-  "steps": [
-    "Send a non-empty transcript to the checklist endpoint",
-    "Read the returned checklist"
-  ],
-  "expected": "The response contains at least one numbered checklist item.",
-  "run": "server"
-},
+      "id": "TC-004-01",
+      "req": "REQ-004",
+      "title": "Generate and use an ordered checklist",
+      "precondition": "The user is logged in and a transcript has been created",
+      "steps": [
+        "Open the checklist created from the transcript",
+        "Confirm that at least one numbered checklist item is visible",
+        "Mark the first checklist item as completed"
+      ],
+      "expected": "At least one numbered checklist item is displayed and the selected item is shown as completed.",
+      "run": "web"
+    },
+    {
+      "id": "TC-004-02",
+      "req": "REQ-004",
+      "title": "Generate an ordered checklist from a transcript",
+      "precondition": "The user is logged in",
+      "steps": [
+        "Send a non-empty transcript to the checklist endpoint",
+        "Read the returned checklist"
+      ],
+      "expected": "The response contains at least one numbered checklist item.",
+      "run": "server"
+    },
     {
       "id": "TC-006-01",
       "req": "REQ-006",
-      "title": "Every screen fits a phone 390 px wide",
-      "precondition": "The browser phone view is set to 390 px wide",
+      "title": "Use SkillMirror at 390px width",
+      "precondition": "The SkillMirror web page is open",
       "steps": [
-        "Open index.html",
-        "Continue through code.html, home.html, upload.html, processing.html and checklist.html",
-        "Check each screen for horizontal overflow and unreachable controls"
+        "Set the viewport width to 390 pixels",
+        "Inspect the page"
       ],
-      "expected": "No screen has a horizontal scroll bar, no important text is cut off, and every required button can be reached."
+      "expected": "The page remains usable without horizontal scrolling.",
+      "run": "web"
+    },
+    {
+      "id": "TC-006-02",
+      "req": "REQ-006",
+      "title": "Use SkillMirror at 360px width",
+      "precondition": "The SkillMirror web page is open",
+      "steps": [
+        "Set the viewport width to 360 pixels",
+        "Inspect the page"
+      ],
+      "expected": "The page remains usable without horizontal scrolling.",
+      "run": "web"
     }
-    ,
-{
-  "id": "TC-002-02",
-  "req": "REQ-002",
-  "title": "A Skill cannot be saved without a name",
-  "precondition": "The generated checklist screen is open",
-  "steps": [
-    "Delete all text from the Skill name field",
-    "Tap Save Skill"
-  ],
-  "expected": "The Skill is not saved and the user stays on the checklist screen."
-},
-{
-  "id": "TC-006-02",
-  "req": "REQ-006",
-  "title": "The prototype remains usable at 360 px width",
-  "precondition": "The browser phone view is set to 360 px wide",
-  "steps": [
-    "Open index.html",
-    "Continue through code.html, home.html, upload.html, processing.html, checklist.html and saved.html",
-    "Check every screen for horizontal overflow, cut-off text and unreachable controls"
-  ],
-  "expected": "No screen has a horizontal scroll bar, important text is not cut off, and every required control can be reached."
-}
   ]
 }
