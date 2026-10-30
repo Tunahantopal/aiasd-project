@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillMirror &mdash; New Session</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- serves: REQ-002, REQ-003, REQ-006 -->
+
+  <main class="phone">
+
+    <header class="screen-header">
+
+      <a class="back-link header-back" href="checklist.html">
+        &larr; Back
+      </a>
+
+      <div class="mini-brand">
+        <div class="brand-mark small">S</div>
+        <span>SkillMirror</span>
+      </div>
+
+    </header>
+
+    <section class="checklist-heading">
+
+      <div>
+        <p class="eyebrow">NEW SKILL SESSION</p>
+
+        <h1>Record it.<br>Remember it.</h1>
+      </div>
+
+    </section>
+
+    <p class="checklist-subtitle">
+      Give your Skill a name and attach an audio or video recording.
+    </p>
+
+    <section class="save-skill-card">
+
+      <label for="skill-name">
+        Skill name
+      </label>
+
+      <input
+        id="skill-name"
+        type="text"
+        maxlength="60"
+        placeholder="Example: Soya Soslu Tavuk"
+      >
+
+      <label for="media">
+        Audio or video
+      </label>
+
+      <input
+        id="media"
+        type="file"
+        accept="audio/*,video/mp4,video/webm"
+      >
+
+      <button
+        class="button save-skill-button"
+        id="create-button"
+        type="button"
+      >
+        Create session
+        <span>&rarr;</span>
+      </button>
+
+      <p id="message"></p>
+
+    </section>
+
+    <section
+      class="save-skill-card"
+      id="result-card"
+      hidden
+    >
+
+      <p class="section-kicker">
+        SESSION CREATED
+      </p>
+
+      <h2 id="result-name"></h2>
+
+      <p id="result-media"></p>
+
+      <p id="result-id"></p>
+
+      <button
+        class="button save-skill-button"
+        id="transcribe-button"
+        type="button"
+      >
+        Transcribe recording
+        <span>&rarr;</span>
+      </button>
+
+      <p id="transcribe-message"></p>
+
+      <div id="transcript-result" hidden>
+
+        <label for="generated-transcript">
+          Transcript
+        </label>
+
+        <textarea
+          id="generated-transcript"
+          rows="7"
+          readonly
+        ></textarea>
+
+        <button
+          class="button save-skill-button"
+          id="checklist-button"
+          type="button"
+        >
+          Continue to checklist
+          <span>&rarr;</span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <footer class="screen-footer">
+      SkillMirror &middot; Your process, remembered.
+    </footer>
+
+  </main>
+
+  <script>
+    function token() {
+      return sessionStorage.getItem("token");
+    }
+
+
+    async function createSession() {
+      const name =
+        document.querySelector("#skill-name").value.trim();
+
+      const mediaInput =
+        document.querySelector("#media");
+
+      const message =
+        document.querySelector("#message");
+
+      if (!token()) {
+        location.href = "login.html";
+        return;
+      }
+
+      if (!name) {
+        message.textContent =
+          "Skill name cannot be empty.";
+        return;
+      }
+
+      if (!mediaInput.files.length) {
+        message.textContent =
+          "Please select an audio or video file.";
+        return;
+      }
+
+      const media =
+        mediaInput.files[0];
+
+      const formData =
+        new FormData();
+
+      formData.append(
+        "name",
+        name
+      );
+
+      formData.append(
+        "media",
+        media
+      );
+
+      message.textContent =
+        "Creating session...";
+
+      try {
+        const response =
+          await fetch(
+            "/sessions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token()}`
+              },
+              body: formData
+            }
+          );
+
+        const data =
+          await response
+            .json()
+            .catch(() => ({}));
+
+        if (response.status === 401) {
+          sessionStorage.removeItem("token");
+
+          location.href =
+            "login.html";
+
+          return;
+        }
+
+        if (!response.ok) {
+          message.textContent =
+            data.detail ||
+            "Could not create the session.";
+
+          return;
+        }
+
+        message.textContent =
+          "Session created successfully.";
+
+        document.querySelector(
+          "#result-name"
+        ).textContent =
+          data.name;
+
+        document.querySelector(
+          "#result-media"
+        ).textContent =
+          `Media: ${data.media_filename} (${data.media_type})`;
+
+        document.querySelector(
+          "#result-id"
+        ).textContent =
+          `Session ID: ${data.session_id}`;
+
+        document.querySelector(
+          "#result-card"
+        ).hidden = false;
+
+        document.querySelector(
+          "#transcript-result"
+        ).hidden = true;
+
+        document.querySelector(
+          "#transcribe-message"
+        ).textContent = "";
+
+        sessionStorage.setItem(
+          "current_session_id",
+          String(data.session_id)
+        );
+
+        sessionStorage.removeItem(
+          "current_transcript"
+        );
+
+      } catch (error) {
+        console.error(error);
+
+        message.textContent =
+          `Network error: ${error.message}`;
+      }
+    }
+
+
+    async function transcribeCurrentSession() {
+      const sessionId =
+        sessionStorage.getItem(
+          "current_session_id"
+        );
+
+      const message =
+        document.querySelector(
+          "#transcribe-message"
+        );
+
+      if (!token()) {
+        location.href =
+          "login.html";
+
+        return;
+      }
+
+      if (!sessionId) {
+        message.textContent =
+          "No active session was found.";
+
+        return;
+      }
+
+      message.textContent =
+        "Transcribing recording...";
+
+      try {
+        const response =
+          await fetch(
+            `/sessions/${sessionId}/transcribe`,
+            {
+              method: "POST",
+              headers: {
+                Authorization:
+                  `Bearer ${token()}`
+              }
+            }
+          );
+
+        const data =
+          await response
+            .json()
+            .catch(() => ({}));
+
+        if (response.status === 401) {
+          sessionStorage.removeItem(
+            "token"
+          );
+
+          location.href =
+            "login.html";
+
+          return;
+        }
+
+        if (!response.ok) {
+          message.textContent =
+            data.detail ||
+            "Could not transcribe recording.";
+
+          return;
+        }
+
+        document.querySelector(
+          "#generated-transcript"
+        ).value =
+          data.transcript;
+
+        document.querySelector(
+          "#transcript-result"
+        ).hidden = false;
+
+        sessionStorage.setItem(
+          "current_transcript",
+          data.transcript
+        );
+
+        message.textContent =
+          "Transcript created successfully.";
+
+      } catch (error) {
+        console.error(error);
+
+        message.textContent =
+          `Network error: ${error.message}`;
+      }
+    }
+
+
+    function continueToChecklist() {
+      location.href =
+        "checklist.html";
+    }
+
+
+    document
+      .querySelector("#create-button")
+      .addEventListener(
+        "click",
+        createSession
+      );
+
+
+    document
+      .querySelector("#transcribe-button")
+      .addEventListener(
+        "click",
+        transcribeCurrentSession
+      );
+
+
+    document
+      .querySelector("#checklist-button")
+      .addEventListener(
+        "click",
+        continueToChecklist
+      );
+
+
+    if (!token()) {
+      location.href =
+        "login.html";
+    }
+  </script>
+
+</body>
+</html>

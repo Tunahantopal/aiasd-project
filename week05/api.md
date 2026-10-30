@@ -8,3 +8,5 @@
 | GET | /auth/me | Authorization: Bearer <token> | 200 {"email": "user@example.com"} | 401 missing or invalid token | REQ-001 |
 | POST | /checklists | {"transcript": "Cut the chicken. Add soy sauce. Cook until done."} | 201 {"checklist_id": 1, "items": [{"number": 1, "text": "Cut the chicken", "completed": false}]} | 401 not logged in · 422 transcript is empty | REQ-004 |
 | PATCH | /checklists/{checklist_id}/items/{item_number} | {"completed": true} | 200 {"number": 1, "text": "Cut the chicken", "completed": true} | 401 not logged in · 403 not checklist owner · 404 checklist or item not found · 422 invalid request | REQ-004 |
+| POST | /sessions | multipart/form-data: name + media | 201 {"session_id": 1, "name": "Soya Soslu Tavuk", "media_filename": "example.mp3", "media_type": "audio/mpeg"} | 401 not logged in · 422 empty name, empty file, or unsupported media | REQ-002 |
+| POST | /sessions/{session_id}/transcribe | Authorization: Bearer <token> | 200 {"session_id": 1, "transcript": "Cut the chicken..."} | 401 not logged in · 403 not session owner · 404 session not found | REQ-003 |
