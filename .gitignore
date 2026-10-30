@@ -47,3 +47,6 @@ Thumbs.db
 *.sqlite
 chroma_db/
 faiss_index/
+
+# Local login verification code
+login_code.txt
