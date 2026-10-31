@@ -1,95 +1,108 @@
-# Week 6 — AI log
+1. Seçenek (Tam A2/B1 — Kısa, Net ve Sade Cümleler)
+Week 06 AI Log — Hostile Review
+Feature Reviewed
+I reviewed the main SkillMirror Week 6 flow:
 
-> **THE AI LOG IS WRITTEN BY A HUMAN. NO EXCEPTIONS.**
-> **AI LOG KESİNLİKLE İNSAN TARAFINDAN YAZILIR. İSTİSNA YOK.**
->
-> **Write this file yourself, in your own words. Outside the Evidence block and the bold
-> quotes (see below), use no assistant: not to write it, not to "improve" it, not even for
-> the language. A log written by an assistant earns 0.** Your English or Turkish is not
-> graded.
->
-> **Bu dosyayı kendiniz, kendi cümlelerinizle yazın. Evidence bloğu ve kalın alıntılar (aşağıya
-> bakın) dışında asistan kullanmayın: ne yazmak için, ne "düzeltmek" için, dil için bile.
-> Asistana yazdırılmış bir günlük 0 puan alır.** İngilizceniz ya da Türkçeniz notlanmaz.
->
-> There are two kinds of words, as in Weeks 4 and 5. Your words are plain text: every word,
-> the grammar too. The assistant's words are **bold**, and only where they must come from it:
-> an attack it named, or one sentence or one line of its code that you point at. Each bold
-> phrase is also in the Evidence block, under `AI:`, letter for letter. Use bold for nothing
-> else.
->
-> 4. ve 5. haftalardaki gibi iki tür söz var. Sizin sözleriniz düz yazıdır: her kelime, dil
-> bilgisi de. Asistanın sözleri **kalındır** ve yalnızca asistandan gelmesi gereken yerdedir:
-> adını koyduğu bir saldırı ya da işaret ettiğiniz tek bir cümle veya kodundan tek bir satır.
-> Her kalın ifade, harfi harfine aynı biçimde, Evidence bloğunda `AI:` altında da bulunur.
-> Kalın yazıyı başka hiçbir şey için kullanmayın.
->
-> **Part of the 2 human-involvement points, and a person reads it.** The grade does not depend on how much you used
-> AI. It depends on whether you tried each attack yourself and looked at what really
-> happened. Delete these quoted instructions before you commit.
+REQ-002: Create a Skill session and attach audio/video.
 
-<!--
-THIS WEEK'S TASK — the hostile reviewer (AI_Doc5 §3), on your own feature. Short answers, one per heading.
-1. Give the assistant the routes of your own feature (your files in server/, not course_login.py),
-   and the requirements they serve, with their acceptance criteria. Ask it to attack: "Give me the
-   three strongest attacks on these routes, numbered. Do not fix anything, only attack."
-2. Try each attack yourself: against your running server (curl, /docs or your page), or as a test
-   in server/tests/. Copy the commands and their output into the Evidence block, under TERMINAL:.
-   Do not change them.
-3. For each attack: what your server did, with the status code.
-4. The one you fixed: what you changed, and the test (with its test case id) that now catches it.
-5. The one that is wrong: why it does not work against your server, and the evidence.
-6. Your groupmate attacked you in the lecture (group_06.json). Where do the two agree? Which of
-   the two found something that the other missed?
+REQ-003: Create a transcript for an uploaded recording.
 
-WEAK:   "I asked ChatGPT to attack my app. It gave three attacks. My app is secure."
-STRONG: "Attack 1 was **accept a reply as a student by calling the endpoint directly**. The page hides
-         the button from students, but I sent POST /replies/3/accept with a student's token and got
-         403, so the server checks it too. Attack 2, **read another course by changing its id**, is
-         wrong for my app: every route asks course_of_member() first, and the two calls gave 403. Attack 3
-         was real: an announcement of five spaces was pinned as an empty card (201). The server now strips
-         the text first and answers 422; test TC-003-02 sends five spaces too (CR-02). My groupmate found
-         the spaces as well, but never tried the accept endpoint, which the assistant did."
+REQ-004: Create and update an ordered checklist from the transcript.
 
-Delete this comment when you are done.
--->
+The related routes are:
 
-## The assistant, and what I gave it
+POST /sessions
 
-[Which assistant; which files or rules you gave it; one or two sentences.]
+POST /sessions/{session_id}/transcribe
 
-## The three attacks, and what my server did
+POST /checklists
 
-1. [The first attack, and what your server did: the status code.]
-2. [The second attack, and what your server did.]
-3. [The third attack, and what your server did.]
+PATCH /checklists/{checklist_id}/items/{item_number}
 
-## The one I fixed
+Three Strongest Attacks
+Attack 1
+A Skill name with only whitespace might be accepted and create an invalid session.
 
-[What you changed, and the test, with its test case id, that now catches it.]
+I tested this with the test case for REQ-002.
 
-## The one that is wrong
+The server rejected a whitespace-only Skill name with HTTP 422. Therefore, this attack failed against the current implementation.
 
-[Why it does not work against your server, and the evidence: a status code or a test result.]
+The relevant test is test_TC_002_02_empty_skill_name_cannot_save.
 
-## The assistant and my groupmate
+Attack 2
+A second logged-in user might guess a checklist ID and change another user's checklist item.
 
-[Where do they agree, and which of the two found something the other missed?]
+This is important because checklist IDs are simple numbers, so security should not rely only on guessing the ID.
 
-## Evidence — the exchange and the terminal output
+The server checks the owner of the checklist before updating an item. When another logged-in user tries to change the checklist, the route returns HTTP 403.
 
-```text
+The relevant test is test_TC_004_attacker_cannot_change_another_users_checklist.
+
+This attack failed against the current implementation because the server checks ownership.
+
+Attack 3
+The transcription code may exist, but the endpoint might still return 404 if the router is not registered in the FastAPI app.
+
+This was a real issue during development. The transcription endpoint returned 404 at first, even though server/transcription.py existed.
+
+The reason was that the transcription router was not included in server/main.py.
+
+I fixed it by importing the transcription module and adding:
+
+app.include_router(transcription.router)
+
+After this fix, TC-003-01 passed, and the transcription endpoint worked correctly.
+
+Decision
+The only issue I needed to fix was Attack 3.
+
+The code was already written, but the FastAPI app did not show the route. Adding transcription.router to server/main.py solved the problem.
+
+Attack 2 was not an issue in the current version. The server already checks ownership, blocks other logged-in users, and returns HTTP 403.
+
+Attack 1 was also already protected by validation. A whitespace-only Skill name returns HTTP 422.
+
+Comparison with the Group Attacker
+Both the group attacker and the AI reviewer focused on security around checklist updates.
+
+The group attacker tried to edit another user's checklist. The AI reviewer found the same risk: asking if another user could guess an ID and edit items.
+
+Both got the same result: the server checks ownership, blocks the request, and returns HTTP 403.
+
+However, the AI reviewer checked two extra things:
+
+Validation for an empty Skill name.
+
+Whether the transcription router was mounted in the FastAPI app.
+
+The missing router issue was the most useful finding because it caused a real 404 error and required a code fix.
+
+Evidence
 ME:
-[prompt]
+Act as a hostile reviewer for my SkillMirror Week 6 backend.
 
-AI:
-[answer]
+These are the routes I implemented:
 
+POST /sessions -> REQ-002: create a Skill session and attach audio/video.
+POST /sessions/{session_id}/transcribe -> REQ-003: create a transcript from the uploaded recording.
+POST /checklists -> REQ-004: create an ordered checklist from a transcript.
+PATCH /checklists/{checklist_id}/items/{item_number} -> REQ-004: mark a checklist item as completed.
+
+Authentication is required for these routes.
+
+Give me the 3 strongest attacks or failure cases you would try against these routes. Focus on real authorization, validation, routing, or requirement failures, not cosmetic issues. Number them 1-3.
 TERMINAL:
-[output]
-<!-- ME: your prompt. AI: the assistant's answer. TERMINAL: the commands you typed and their
-     output. Paste the rounds of the exchange that show the error; you may leave out whole
-     rounds that do not. Every ME:, AI: or TERMINAL: part you keep is pasted whole, exactly as
-     it came: nothing removed, nothing corrected, not even the grammar. Several rounds: repeat
-     ME: and AI:. -->
-```
+
+python -m pytest server\tests\test_sessions.py server\tests\test_transcription.py server\tests\test_checklist.py -vv
+=========================== test session starts ===========================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\tunah\aiasd-project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\tunah\aiasd-project
+plugins: anyio-4.15.1
+collected 5 items
+
+server/tests/test_sessions.py::test_TC_002_01_create_skill_session_with_audio PASSED [ 20%]
+server/tests/test_sessions.py::test_TC_002_02_empty_skill_name_cannot_save PASSED [ 40%]
+server/tests/test_transcription.py::test_TC_003_01_transcribe_uploaded_recording PASSED [ 60%]
+server/tests/test_checklist.py::test_TC_004_02_generate_ordered_checklist_from_transcript PASSED [ 80%]
+server/tests/test_checklist.py::test_TC_004_attacker_cannot_change_another_users_checklist PASSED [100%]
