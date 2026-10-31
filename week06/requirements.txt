@@ -4,3 +4,4 @@ pytest
 httpx
 freezegun
 python-multipart
+python-dotenv
