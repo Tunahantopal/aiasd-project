@@ -1,5 +1,7 @@
 // serves: REQ-001
 
+import Constants from "expo-constants";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -11,13 +13,16 @@ import {
   View,
 } from "react-native";
 
-const API_BASE = "10.70.48.31";
+const host =
+  Constants.expoConfig?.hostUri?.split(":")[0] ?? "127.0.0.1";
+
+const API_BASE = `http://${host}:8002`;
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
-  const [token, setToken] = useState("");
   const [loggedInEmail, setLoggedInEmail] = useState("");
+  const [loginToken, setLoginToken] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -49,7 +54,7 @@ export default function LoginScreen() {
       }
 
       setMessage("Verification code sent.");
-    } catch (error) {
+    } catch {
       setMessage("Cannot connect to the SkillMirror server.");
     } finally {
       setLoading(false);
@@ -84,21 +89,20 @@ export default function LoginScreen() {
         return;
       }
 
-      setToken(data.token);
       await loadCurrentUser(data.token);
-    } catch (error) {
+    } catch {
       setMessage("Cannot connect to the SkillMirror server.");
     } finally {
       setLoading(false);
     }
   }
 
-  async function loadCurrentUser(loginToken: string) {
+  async function loadCurrentUser(token: string) {
     try {
       const response = await fetch(`${API_BASE}/auth/me`, {
         method: "GET",
         headers: {
-          Authorization: `Bearer ${loginToken}`,
+          Authorization: `Bearer ${token}`,
         },
       });
 
@@ -109,9 +113,10 @@ export default function LoginScreen() {
         return;
       }
 
+      setLoginToken(token);
       setLoggedInEmail(data.email);
       setMessage("Login successful.");
-    } catch (error) {
+    } catch {
       setMessage("Could not load the logged-in user.");
     }
   }
@@ -127,6 +132,20 @@ export default function LoginScreen() {
           <Text style={styles.email}>{loggedInEmail}</Text>
 
           <Text style={styles.success}>Login successful ✓</Text>
+
+          <TouchableOpacity
+            style={styles.primaryButton}
+            onPress={() =>
+              router.push({
+                pathname: "/session",
+                params: { token: loginToken },
+              })
+            }
+          >
+            <Text style={styles.primaryButtonText}>
+              Create Skill Session
+            </Text>
+          </TouchableOpacity>
         </View>
       </SafeAreaView>
     );
@@ -156,7 +175,9 @@ export default function LoginScreen() {
           onPress={requestCode}
           disabled={loading}
         >
-          <Text style={styles.secondaryButtonText}>Send verification code</Text>
+          <Text style={styles.secondaryButtonText}>
+            Send verification code
+          </Text>
         </TouchableOpacity>
 
         <TextInput
@@ -212,7 +233,6 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 15,
     color: "#6b7280",
-    marginBottom: 6,
   },
   input: {
     borderWidth: 1,
@@ -221,7 +241,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 16,
-    backgroundColor: "#ffffff",
   },
   primaryButton: {
     backgroundColor: "#208AEF",
@@ -248,19 +267,15 @@ const styles = StyleSheet.create({
   message: {
     textAlign: "center",
     color: "#374151",
-    marginTop: 4,
   },
   label: {
     color: "#6b7280",
-    fontSize: 14,
   },
   email: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#111827",
   },
   success: {
-    marginTop: 10,
     color: "#15803d",
     fontWeight: "600",
   },
