@@ -15,7 +15,7 @@
       "device": "iPhone, iOS, Expo Go",
       "round": 1,
       "result": "pass",
-      "note": "The user selected a video and created a Skill session."
+      "note": "The user selected a media file and created a Skill session."
     },
     {
       "tc": "TC-003-01",
@@ -32,6 +32,22 @@
       "round": 1,
       "result": "blocked",
       "note": "The checklist could not be tested because the transcript was not created."
+    },
+    {
+      "tc": "TC-003-01",
+      "tester": "220504008",
+      "device": "iPhone, iOS, Expo Go",
+      "round": 2,
+      "result": "pass",
+      "note": "The transcript appeared correctly after the second test."
+    },
+    {
+      "tc": "TC-004-01",
+      "tester": "220504008",
+      "device": "iPhone, iOS, Expo Go",
+      "round": 2,
+      "result": "pass",
+      "note": "The checklist was created and an item was completed."
     }
   ]
 }
