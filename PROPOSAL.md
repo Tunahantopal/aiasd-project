@@ -250,8 +250,13 @@ One dated line per change, newest first, from Week 3 on: what changed, in which 
 and why. The proposal is allowed to change — it is not allowed to change silently.
 Example:  2026-10-11 — §4: dropped offline mode; §12 risk 2 made it unrealistic before Week 11.
 -->
+2026-11-17 — CR-02: Added REQ-011 for a logged-in AI chatbot with a 20-message daily limit, TC-011-01 as a manual test, and POST /chat in the API contract. Affects week02/requirements.json, week04/test_cases.json, week05/api.md, server/chat.py and mobile/.
+
+2026-10-27 — CR-01: TC-004-01 no longer requires exactly five recipe-specific steps or "Add the soy sauce"; it now checks the REQ-004 acceptance criterion: at least one ordered checklist item can be generated and marked complete. Added TC-004-02 for server-side checklist generation. Affects week04/test_cases.json, week05/api.md, server/checklists.py, server/tests/test_checklist.py, web/checklist.html.
+
 2026-10-17 — TC-002-02 / TC-006-02: Added negative and mobile-width test cases to cover saving a Skill without a name and usability at 360 px, strengthening the Week 4 prototype validation.
 
 2026-10-10 — §8: Market validation was strengthened after investor feedback. The current evidence was clarified as five reachable testers, and a 20-student validation step was added before the Week 9 beta.
 
 2026-10-07 — §4/§5: To keep the Week 11 scope realistic, only the audio content of video inputs will be processed. The first version will not analyze video frames or physical movements; it will convert speech into text and generate a checklist.
+

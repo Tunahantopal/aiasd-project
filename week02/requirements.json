@@ -56,6 +56,13 @@
       "functional": false,
       "priority": "could",
       "acceptance": "50 MB veya daha küçük bir dosya kabul edilir; 50 MB'dan büyük dosya yüklenmeye çalışıldığında sistem yüklemeyi reddeder."
+    },
+    {
+      "id": "REQ-011",
+      "description": "A logged-in user can send a text message to the AI chatbot and receive an AI answer.",
+      "functional": true,
+      "priority": "must",
+      "acceptance": "A logged-in user can send up to 20 chatbot messages per day. Each valid message before the daily limit receives a non-empty AI answer. The 21st message on the same day is rejected."
     }
   ]
 }

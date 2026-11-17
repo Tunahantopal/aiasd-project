@@ -124,6 +124,20 @@
       ],
       "expected": "The page remains usable without horizontal scrolling.",
       "run": "web"
+    },
+    {
+      "id": "TC-011-01",
+      "req": "REQ-011",
+      "title": "Ask the AI chatbot",
+      "precondition": "The user is logged in and has not reached the daily chatbot limit",
+      "steps": [
+        "Open the chatbot screen",
+        "Enter a text message",
+        "Send the message",
+        "Read the chatbot response"
+      ],
+      "expected": "The app shows a non-empty AI answer to the user.",
+      "run": "manual"
     }
   ]
 }
