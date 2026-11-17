@@ -3,5 +3,14 @@
   "first_name": "Hilmi Tunahan",
   "last_name": "Topal",
   "nickname": "Tunahantopal",
-  "section": "en"
+  "section": "en",
+  "computers": [
+    {
+      "hostname": "Tuna",
+      "git_email": "220504029@st.atlas.edu.tr",
+      "owner": "220504029",
+      "also_used_by": "",
+      "why": ""
+    }
+  ]
 }
