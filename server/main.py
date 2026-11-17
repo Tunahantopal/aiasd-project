@@ -3,7 +3,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from server import checklists, course_login, sessions, transcription
+from server import chat, checklists, course_login, sessions, transcription
+
 
 app = FastAPI(title="SkillMirror")
 
@@ -11,6 +12,7 @@ app.include_router(course_login.router)
 app.include_router(checklists.router)
 app.include_router(sessions.router)
 app.include_router(transcription.router)
+app.include_router(chat.router)
 
 
 @app.get("/health")
