@@ -2,6 +2,7 @@
 // serves: REQ-002
 // serves: REQ-003
 // serves: REQ-004
+// serves: REQ-011
 
 import Constants from "expo-constants";
 import * as DocumentPicker from "expo-document-picker";
@@ -52,6 +53,10 @@ export default function SkillMirrorScreen() {
   // REQ-004
   const [checklistId, setChecklistId] = useState<number | null>(null);
   const [items, setItems] = useState<ChecklistItem[]>([]);
+
+  // REQ-011
+  const [chatMessage, setChatMessage] = useState("");
+  const [chatAnswer, setChatAnswer] = useState("");
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -394,6 +399,62 @@ export default function SkillMirrorScreen() {
     }
   }
 
+  async function sendChatMessage() {
+    if (!token) {
+      setMessage("You must login first.");
+      return;
+    }
+
+    if (!chatMessage.trim()) {
+      setMessage("Enter a message for the AI chatbot.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setMessage("");
+      setChatAnswer("");
+
+      // serves: REQ-011
+      // POST /chat
+      const response = await fetch(`${API_BASE}/chat`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: chatMessage.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        if (response.status === 429) {
+          setMessage("Daily chatbot message limit reached.");
+          return;
+        }
+
+        if (response.status === 503) {
+          setMessage("AI service is currently unavailable.");
+          return;
+        }
+
+        setMessage(data.detail || "Could not get AI answer.");
+        return;
+      }
+
+      setChatAnswer(data.answer);
+      setChatMessage("");
+      setMessage("AI answer received.");
+    } catch {
+      setMessage("Could not connect to the AI chatbot.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   if (!loggedInEmail) {
     return (
       <SafeAreaView style={styles.container}>
@@ -570,6 +631,39 @@ export default function SkillMirrorScreen() {
             </View>
           ) : null}
 
+          <View style={styles.divider} />
+
+          <Text style={styles.sectionTitle}>4. AI Chatbot</Text>
+
+          <Text style={styles.chatHint}>
+            Ask SkillMirror for help about your skill or workflow.
+          </Text>
+
+          <TextInput
+            style={[styles.input, styles.chatInput]}
+            placeholder="Ask the AI chatbot..."
+            value={chatMessage}
+            onChangeText={setChatMessage}
+            multiline
+          />
+
+          <TouchableOpacity
+            style={styles.primaryButton}
+            onPress={sendChatMessage}
+            disabled={loading}
+          >
+            <Text style={styles.primaryButtonText}>
+              Send Message
+            </Text>
+          </TouchableOpacity>
+
+          {chatAnswer ? (
+            <View style={styles.answerBox}>
+              <Text style={styles.chatAnswerLabel}>AI answer</Text>
+              <Text style={styles.bodyText}>{chatAnswer}</Text>
+            </View>
+          ) : null}
+
           {loading ? (
             <ActivityIndicator size="large" color="#208AEF" />
           ) : null}
@@ -723,6 +817,29 @@ const styles = StyleSheet.create({
   completedText: {
     textDecorationLine: "line-through",
     color: "#6b7280",
+  },
+
+  chatHint: {
+    color: "#6b7280",
+    lineHeight: 20,
+  },
+
+  chatInput: {
+    minHeight: 90,
+    textAlignVertical: "top",
+  },
+
+  answerBox: {
+    backgroundColor: "#eef6ff",
+    borderRadius: 12,
+    padding: 14,
+    gap: 7,
+  },
+
+  chatAnswerLabel: {
+    color: "#208AEF",
+    fontWeight: "700",
+    fontSize: 15,
   },
 
   message: {
