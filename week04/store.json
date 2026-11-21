@@ -5,5 +5,20 @@
     "developer_name": "Laren Studio",
     "status": "applied",
     "evidence": "store_s1.png"
+  },
+  "S2": {
+    "date": "2026-10-30",
+    "app_name": "SkillMirror",
+    "package": "com.larenstudio.skillmirror",
+    "evidence": "store_s2.png"
+  },
+  "S3": {
+    "date": "2026-11-21",
+    "track": "",
+    "version": "",
+    "classmate_testers": [],
+    "other_testers": [],
+    "privacy_url": "https://gist.github.com/Tunahantopal/6ae5024e6ae14b9c1ed4fab0a25b4ef9",
+    "evidence": "store_s3.png"
   }
 }
