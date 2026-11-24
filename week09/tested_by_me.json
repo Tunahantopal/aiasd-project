@@ -4,15 +4,15 @@
   "tested": [
     {
       "owner": "220504045",
-      "device": "Xiaomi Redmi Note 11 Pro",
+      "device": "Xiaomi Redmi Note 11 Pro, Android 12",
       "tcs": [
         "TC-001-01",
         "TC-002-01",
         "TC-003-01"
       ],
       "free_use": true,
-      "problems": 1,
-      "note": "Login works, but AI does not answer."
+      "problems": 0,
+      "note": "no problem"
     },
     {
       "owner": "220504008",
@@ -36,7 +36,43 @@
       ],
       "free_use": true,
       "problems": 2,
-      "note": "The login shows the developer email. The design is too busy."
+      "note": "The login shows the developer email and the design is too busy."
+    },
+    {
+      "owner": "230508017",
+      "device": "Samsung A23, Android 14",
+      "tcs": [
+        "TC-001-01",
+        "TC-002-01",
+        "TC-003-01"
+      ],
+      "free_use": true,
+      "problems": 0,
+      "note": "no problem"
+    },
+    {
+      "owner": "220504036",
+      "device": "Xiaomi Redmi Note 11 Pro, Android 16",
+      "tcs": [
+        "TC-013-02",
+        "TC-017-01",
+        "TC-016-01"
+      ],
+      "free_use": true,
+      "problems": 0,
+      "note": "no problem"
+    },
+    {
+      "owner": "230508501",
+      "device": "Xiaomi Redmi Note 11 Pro",
+      "tcs": [
+        "TC-001-01",
+        "TC-002-01",
+        "TC-003-01"
+      ],
+      "free_use": true,
+      "problems": 0,
+      "note": "no problem"
     }
   ]
 }
