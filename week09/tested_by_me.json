@@ -1,0 +1,42 @@
+{
+  "week": 9,
+  "nobody_listed_me": false,
+  "tested": [
+    {
+      "owner": "220504045",
+      "device": "Xiaomi Redmi Note 11 Pro",
+      "tcs": [
+        "TC-001-01",
+        "TC-002-01",
+        "TC-003-01"
+      ],
+      "free_use": true,
+      "problems": 1,
+      "note": "Login works, but AI does not answer."
+    },
+    {
+      "owner": "220504008",
+      "device": "Xiaomi Redmi Note 11 Pro",
+      "tcs": [
+        "TC-001-01",
+        "TC-002-01",
+        "TC-003-01"
+      ],
+      "free_use": true,
+      "problems": 0,
+      "note": "no problem"
+    },
+    {
+      "owner": "220504023",
+      "device": "Xiaomi Redmi Note 11 Pro",
+      "tcs": [
+        "TC-001-01",
+        "TC-002-01",
+        "TC-003-01"
+      ],
+      "free_use": true,
+      "problems": 2,
+      "note": "The login shows the developer email. The design is too busy."
+    }
+  ]
+}
