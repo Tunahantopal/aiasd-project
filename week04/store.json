@@ -1,38 +1,53 @@
-﻿{
-    "store":  "Google Play",
-    "S1":  {
-               "date":  "2026-10-16",
-               "developer_name":  "Laren Studio",
-               "status":  "applied",
-               "evidence":  "store_s1.png"
-           },
-    "S2":  {
-               "date":  "2026-10-30",
-               "app_name":  "SkillMirror",
-               "package":  "com.larenstudio.skillmirror",
-               "evidence":  "store_s2.png"
-           },
-    "S3":  {
-               "date":  "2026-11-21",
-               "track":  "",
-               "version":  "",
-               "classmate_testers":  [
-                                         "230508017",
-                                         "220504008",
-                                         "230508014",
-                                         "220504036",
-                                         "230508501",
-                                         "220504031"
-                                     ],
-               "other_testers": [
-  "Ayse Topal",
-  "Musa Topal",
-  "Fatma Sena Topal",
-  "Elif Bozkurt",
-  "Dorukhan Unal",
-  "Huseyin Furkan Bulbul"
-],
-               "privacy_url":  "https://gist.github.com/Tunahantopal/6ae5024e6ae14b9c1ed4fab0a25b4ef9",
-               "evidence":  "store_s3.png"
-           }
+{
+  "store": "Google Play",
+  "S1": {
+    "date": "2026-10-16",
+    "developer_name": "Laren Studio",
+    "status": "applied",
+    "evidence": "store_s1.png"
+  },
+  "S2": {
+    "date": "2026-10-30",
+    "app_name": "SkillMirror",
+    "package": "com.larenstudio.skillmirror",
+    "evidence": "store_s2.png"
+  },
+  "S3": {
+    "date": "2026-11-24",
+    "track": "Internal testing",
+    "version": "1.0.0 (2)",
+    "classmate_testers": [
+      "230508017",
+      "220504008",
+      "230508014",
+      "220504036",
+      "230508501",
+      "220504031"
+    ],
+    "other_testers": [
+      "Ayse Topal",
+      "Musa Topal",
+      "Fatma Sena Topal",
+      "Elif Bozkurt",
+      "Dorukhan Unal",
+      "Huseyin Furkan Bulbul"
+    ],
+    "privacy_url": "https://gist.github.com/Tunahantopal/6ae5024e6ae14b9c1ed4fab0a25b4ef9",
+    "evidence": "store_s3.png"
+  },
+  "S4": {
+    "date": "2026-11-24",
+    "track": "Internal testing",
+    "version": "1.0.0 (4)",
+    "testers_in_lecture": [
+      "220504045",
+      "220504023",
+      "220504008",
+      "220504036",
+      "230508501"
+    ],
+    "testers_outside": [],
+    "bugs": 1,
+    "fixed": 0
+  }
 }
