@@ -3,8 +3,12 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from server import chat, checklists, course_login, sessions, transcription
+from server import chat, checklists, course_login
+from server import sessions, transcription
+from server.mail_service import configure_mail
 
+
+configure_mail()
 
 app = FastAPI(title="SkillMirror")
 
