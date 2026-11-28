@@ -35,6 +35,13 @@ I did not expect this problem.
 
 ## 6. The chatbot's tests
 
-Server coverage: 80%.
-19 Python tests passed.
-The new chatbot server tests are not ready yet.
+Server coverage: 89%.
+All 24 Python tests passed.
+
+- TC-011-02: AI answer.
+- TC-011-03: No token.
+- TC-011-04: Daily message limit.
+- TC-011-05: LLM API error.
+- TC-012-01: Report an AI answer.
+
+All five chatbot and report tests passed.

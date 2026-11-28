@@ -18,6 +18,8 @@
 | Email | ChatGPT | Set up Brevo | Ran Python tests | Added mail service | 518ef73 |
 | Database | ChatGPT | Set up Supabase | Tried the connection | Connection failed | not kept |
 | Hosting | ChatGPT | Plan free hosting | Compared services | Selected Render | not kept |
+| Chatbot tests | ChatGPT | Write four server tests | Ran pytest | Added tests | bde5fb5 |
+| Report feature | ChatGPT | Add Report button and API | Ran tests and checker | Added Report feature | bde5fb5 |
 
 ## 3. How I worked with assistants this week
 
