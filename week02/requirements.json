@@ -63,6 +63,13 @@
       "functional": true,
       "priority": "must",
       "acceptance": "A logged-in user can send up to 20 chatbot messages per day. Each valid message before the daily limit receives a non-empty AI answer. The 21st message on the same day is rejected."
+    },
+    {
+      "id": "REQ-012",
+      "description": "The user can report an AI answer.",
+      "functional": true,
+      "priority": "must",
+      "acceptance": "A logged-in user can report an AI answer and the server saves the report."
     }
   ]
 }

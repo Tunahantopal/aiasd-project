@@ -156,3 +156,44 @@ def chat(
     return {
         "answer": answer,
     }
+
+class ReportRequest(BaseModel):
+    answer: str
+
+
+@router.post("/chat/report", status_code=201)
+def report_answer(
+    body: ReportRequest,
+    user=Depends(current_user),
+) -> dict:
+    """REQ-012: report an AI answer."""
+
+    answer = body.answer.strip()
+
+    if not answer or len(answer) > 20000:
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid AI answer.",
+        )
+
+    report_file = Path(os.getenv(
+        "CHAT_REPORT_FILE",
+        str(Path.home() / ".skillmirror" / "reports.jsonl")
+    ))
+
+    try:
+        report_file.parent.mkdir(parents=True, exist_ok=True)
+
+        with report_file.open("a", encoding="utf-8") as file:
+            file.write(json.dumps({
+                "answer": answer,
+                "date": date.today().isoformat(),
+            }, ensure_ascii=False) + "\n")
+
+    except OSError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Could not save report.",
+        ) from exc
+
+    return {"reported": True}

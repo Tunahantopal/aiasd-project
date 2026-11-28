@@ -138,6 +138,62 @@
       ],
       "expected": "The app shows a non-empty AI answer to the user.",
       "run": "manual"
+    },
+    {
+      "id": "TC-011-02",
+      "req": "REQ-011",
+      "title": "AI returns an answer",
+      "precondition": "The user is logged in",
+      "steps": [
+        "Send a message to the chatbot"
+      ],
+      "expected": "The server returns 200 and a non-empty answer.",
+      "run": "server"
+    },
+    {
+      "id": "TC-011-03",
+      "req": "REQ-011",
+      "title": "Chat without a token",
+      "precondition": "The user is not logged in",
+      "steps": [
+        "Send a message without a token"
+      ],
+      "expected": "The server returns 401.",
+      "run": "server"
+    },
+    {
+      "id": "TC-011-04",
+      "req": "REQ-011",
+      "title": "Daily message limit",
+      "precondition": "The user is logged in",
+      "steps": [
+        "Send 20 messages",
+        "Send message 21"
+      ],
+      "expected": "The server returns 429.",
+      "run": "server"
+    },
+    {
+      "id": "TC-011-05",
+      "req": "REQ-011",
+      "title": "LLM API fails",
+      "precondition": "The user is logged in and the LLM API fails",
+      "steps": [
+        "Send a message to the chatbot"
+      ],
+      "expected": "The server returns 503.",
+      "run": "server"
+    },
+    {
+      "id": "TC-012-01",
+      "req": "REQ-012",
+      "title": "Report an AI answer",
+      "precondition": "The user is logged in",
+      "steps": [
+        "Send an AI answer to the Report route"
+      ],
+      "expected": "The server saves the report and returns 201.",
+      "run": "server"
     }
   ]
 }

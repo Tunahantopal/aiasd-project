@@ -9,3 +9,4 @@
 | POST | /checklists | {"transcript": "Cut the chicken. Add soy sauce. Cook until done."} | 201 {"checklist_id": 1, "items": [{"number": 1, "text": "Cut the chicken", "completed": false}]} | 401 not logged in ? 422 transcript is empty | REQ-004 |
 | PATCH | /checklists/{checklist_id}/items/{item_number} | {"completed": true} | 200 {"number": 1, "text": "Cut the chicken", "completed": true} | 401 not logged in ? 403 not checklist owner ? 404 checklist or item not found ? 422 invalid request | REQ-004 |
 | POST | /chat | Authorization: Bearer <token> + {"message": "How can I improve this skill?"} | 200 {"answer": "AI response text"} | 401 missing or invalid token ? 429 daily message limit reached ? 503 LLM API unavailable | REQ-011 |
+| POST | /chat/report | Authorization: Bearer token + {"answer": "AI answer"} | 201 {"reported": true} | 401 not logged in; 422 invalid answer; 503 storage error | REQ-012 |

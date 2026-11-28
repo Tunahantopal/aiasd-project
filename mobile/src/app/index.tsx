@@ -3,6 +3,7 @@
 // serves: REQ-003
 // serves: REQ-004
 // serves: REQ-011
+// serves: REQ-012
 
 import Constants from "expo-constants";
 import * as DocumentPicker from "expo-document-picker";
@@ -18,10 +19,12 @@ import {
   View,
 } from "react-native";
 
-const host =
+const localHost =
   Constants.expoConfig?.hostUri?.split(":")[0] ?? "127.0.0.1";
 
-const API_BASE = `http://${host}:8002`;
+const API_BASE =
+  process.env.EXPO_PUBLIC_API_URL ??
+  `http://${localHost}:8002`;
 
 type SelectedMedia = {
   uri: string;
@@ -455,6 +458,39 @@ export default function SkillMirrorScreen() {
     }
   }
 
+
+  async function reportAnswer() {
+    if (!token || !chatAnswer) {
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API_BASE}/chat/report`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          answer: chatAnswer,
+        }),
+      });
+
+      if (!response.ok) {
+        setMessage("Could not report the answer.");
+        return;
+      }
+
+      setMessage("Answer reported.");
+    } catch {
+      setMessage("Could not send report.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   if (!loggedInEmail) {
     return (
       <SafeAreaView style={styles.container}>
@@ -661,6 +697,15 @@ export default function SkillMirrorScreen() {
             <View style={styles.answerBox}>
               <Text style={styles.chatAnswerLabel}>AI answer</Text>
               <Text style={styles.bodyText}>{chatAnswer}</Text>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={reportAnswer}
+                disabled={loading}
+              >
+                <Text style={styles.secondaryButtonText}>
+                  Report
+                </Text>
+              </TouchableOpacity>
             </View>
           ) : null}
 
