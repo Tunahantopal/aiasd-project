@@ -15,7 +15,7 @@
 | Google Play | ChatGPT | Fix AAB problems | Checked Play Console | Changed the release | not kept |
 | Backend | ChatGPT | Fix the connection | Checked server logs | Used ngrok | not kept |
 | Bug list | ChatGPT | Help with BUG-01 | Ran checker | Kept | dee580c |
-| Email | ChatGPT | Set up Brevo | Ran Python tests | Added mail service | pending |
+| Email | ChatGPT | Set up Brevo | Ran Python tests | Added mail service | 518ef73 |
 | Database | ChatGPT | Set up Supabase | Tried the connection | Connection failed | not kept |
 | Hosting | ChatGPT | Plan free hosting | Compared services | Selected Render | not kept |
 
