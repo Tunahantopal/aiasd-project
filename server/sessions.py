@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from server.course_login import current_user
+from server import db
 
 router = APIRouter()
 
@@ -39,13 +40,28 @@ async def create_session(
             detail="Only supported audio or video files can be uploaded.",
         )
 
-    content = await media.read()
+    content = await media.read(50 * 1024 * 1024 + 1)
+
+    if len(content) > 50 * 1024 * 1024:
+        raise HTTPException(413, "File is too large.")
 
     if not content:
         raise HTTPException(
             status_code=422,
             detail="Uploaded media cannot be empty.",
         )
+
+    if db.enabled():
+        session_id = db.create_session(
+            str(user), clean_name, media.filename,
+            media.content_type, content,
+        )
+        return {
+            "session_id": session_id,
+            "name": clean_name,
+            "media_filename": media.filename,
+            "media_type": media.content_type,
+        }
 
     session_id = len(sessions) + 1
 

@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from server.course_login import current_user
+from server import db
 
 
 ENV_FILE = Path(__file__).resolve().parent / ".env"
@@ -143,6 +144,27 @@ def chat(
 
     user_id = str(user)
 
+    if db.enabled():
+        today = date.today()
+
+        reserved = db.reserve_chat_message(
+            user_id, today, DAILY_MESSAGE_LIMIT
+        )
+
+        if not reserved:
+            raise HTTPException(
+                status_code=429,
+                detail="Daily chatbot message limit reached.",
+            )
+
+        try:
+            answer = ask_llm(message)
+        except Exception:
+            db.release_chat_message(user_id, today)
+            raise
+
+        return {"answer": answer}
+
     if get_daily_count(user_id) >= DAILY_MESSAGE_LIMIT:
         raise HTTPException(
             status_code=429,
@@ -175,6 +197,10 @@ def report_answer(
             status_code=422,
             detail="Invalid AI answer.",
         )
+
+    if db.enabled():
+        db.save_report(answer)
+        return {"reported": True}
 
     report_file = Path(os.getenv(
         "CHAT_REPORT_FILE",

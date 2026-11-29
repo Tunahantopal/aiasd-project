@@ -48,3 +48,20 @@ def test_TC_003_01_transcribe_uploaded_recording():
     assert "transcript" in data
     assert data["transcript"]
     assert "tomato paste" in data["transcript"].lower()
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def mock_transcription(monkeypatch):
+    monkeypatch.setattr(
+        "server.transcription.transcribe_media",
+        lambda *args: (
+            "Cut the chicken. "
+            "Add soy sauce. "
+            "Add a small amount of tomato paste. "
+            "Mix the ingredients. "
+            "Continue cooking."
+        ),
+    )

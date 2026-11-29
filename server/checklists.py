@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from server.course_login import current_user
+from server import db
 
 router = APIRouter()
 
@@ -52,6 +53,15 @@ def create_checklist(
         for number, step in enumerate(steps, start=1)
     ]
 
+    if db.enabled():
+        checklist_id = db.create_checklist(
+            str(user), transcript, items
+        )
+        return {
+            "checklist_id": checklist_id,
+            "items": items,
+        }
+
     checklists[checklist_id] = {
         "owner": user,
         "items": items,
@@ -71,6 +81,12 @@ def update_checklist_item(
     user: str = Depends(current_user),
 ) -> dict:
     """REQ-004: mark a checklist item as completed or not completed."""
+
+    if db.enabled():
+        return db.update_item(
+            checklist_id, item_number,
+            str(user), body.completed,
+        )
 
     checklist = checklists.get(checklist_id)
 
