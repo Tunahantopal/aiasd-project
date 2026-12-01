@@ -1,0 +1,53 @@
+{
+  "scenarios": [
+    {
+      "id": "UAT-01",
+      "req": "REQ-004",
+      "category": "core",
+      "task": "Upload a recording, create a transcript and make a checklist. Complete one step.",
+      "done_when": "The checklist is visible and one step is completed."
+    },
+    {
+      "id": "UAT-02",
+      "req": "REQ-001",
+      "category": "account",
+      "task": "Log in with your email and verification code.",
+      "done_when": "The home screen opens after login."
+    },
+    {
+      "id": "UAT-03",
+      "req": "REQ-002",
+      "category": "feature",
+      "task": "Enter a skill name and upload an audio file.",
+      "done_when": "A new skill session is created."
+    },
+    {
+      "id": "UAT-04",
+      "req": "REQ-003",
+      "category": "feature",
+      "task": "Turn your recording into text.",
+      "done_when": "The transcript is visible."
+    },
+    {
+      "id": "UAT-05",
+      "req": "REQ-011",
+      "category": "chatbot",
+      "task": "Ask the AI assistant a question.",
+      "done_when": "The AI assistant shows an answer."
+    },
+    {
+      "id": "UAT-06",
+      "req": "REQ-012",
+      "category": "chatbot",
+      "task": "Report an AI answer.",
+      "done_when": "The app shows a report confirmation."
+    },
+    {
+      "id": "UAT-07",
+      "req": "REQ-002",
+      "category": "error",
+      "task": "Try to create a session without a skill name.",
+      "done_when": "The app shows an error and does not create a session."
+    }
+  ]
+}
